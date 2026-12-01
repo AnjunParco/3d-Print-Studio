@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculator &amp; Policies — 3D Print Studio</title>
+<meta name="description" content="Estimate 3D printing, CAD modeling, post-processing, and hardware add-ons (NFC tags, magnets, clicker switches), plus payment and service policies.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖨️</text></svg>">
+<style>
+:root{
+  --bg:#0F1216;
+  --surface:#171C23;
+  --surface-alt:#12161C;
+  --footer-bg:#0B0D10;
+  --border:#262E3A;
+  --text:#EEF2F7;
+  --muted:#9AA6B8;
+  --primary:#E63946;
+  --primary-hover:#FF4D5A;
+  --accent:#38BDF8;
+  --grid:rgba(238,242,247,.04);
+  --pill-bg:rgba(23,28,35,.94);
+  --warn-bg:rgba(245,158,11,.12);
+  --warn-ink:#FCD34D;
+  --warn-line:rgba(245,158,11,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6; font-size:1.03rem;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  overflow-x:hidden;
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+.wrap{max-width:66rem; margin:0 auto; padding:0 1.25rem}
+section{padding:3.25rem 0 0}
+section.alt-sec{
+  background:var(--surface-alt);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:3rem 0;
+  margin-top:3.25rem;
+}
+h1,h2,h3{line-height:1.18; margin:0 0 .7rem; color:var(--text)}
+h1{font-size:clamp(2.15rem,6vw,3.5rem); font-weight:800; letter-spacing:-.02em; max-width:18ch}
+h2{font-size:clamp(1.45rem,3.5vw,2rem); font-weight:800; letter-spacing:-.015em}
+h3{font-size:1.12rem; font-weight:750}
+p{margin:0 0 1rem; max-width:64ch}
+.muted{color:var(--muted)}
+.sec-sub{color:var(--muted); margin:-.25rem 0 1.5rem; font-size:.98rem}
+
+/* top navigation */
+.site-nav{
+  position:sticky; top:0; z-index:40;
+  background:rgba(15,18,22,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.site-nav .wrap{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1rem; padding-top:.75rem; padding-bottom:.75rem; flex-wrap:wrap;
+}
+.nav-brand{
+  font-weight:800; font-size:1rem; text-decoration:none;
+  display:inline-flex; align-items:center; gap:.5rem; letter-spacing:-.01em; color:var(--text);
+}
+.nav-brand .dot{width:10px; height:10px; border-radius:3px; background:var(--primary); display:inline-block}
+.nav-links{display:flex; align-items:center; gap:.25rem; flex-wrap:wrap}
+.nav-links a{
+  text-decoration:none; font-size:.9rem; font-weight:600;
+  padding:.42rem .75rem; border-radius:.45rem; color:var(--muted);
+  transition:background .16s ease, color .16s ease;
+}
+.nav-links a:hover{color:var(--text); background:var(--surface)}
+.nav-links a.active{color:var(--text); background:var(--surface); box-shadow:inset 0 -2px 0 var(--primary)}
+.nav-links a.nav-cta{
+  background:var(--primary); color:#fff; margin-left:.35rem; font-weight:700;
+}
+.nav-links a.nav-cta:hover{background:var(--primary-hover); color:#fff}
+
+/* hero & buttons */
+.hero{padding:3.5rem 0 1rem}
+.lead{font-size:1.14rem; color:var(--muted)}
+.btn-row{display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.25rem}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  background:var(--primary); color:#fff; font-weight:700;
+  text-decoration:none; padding:.8rem 1.35rem; border-radius:.55rem;
+  border:1px solid transparent; cursor:pointer; font-size:.96rem; font-family:inherit;
+  transition:transform .18s ease, background .18s ease, border-color .18s ease;
+}
+.btn:hover{transform:translateY(-2px); background:var(--primary-hover)}
+.btn:active{transform:translateY(0)}
+.btn.alt{background:var(--surface); color:var(--text); border:1px solid var(--border)}
+.btn.alt:hover{background:#1E2530; border-color:#3A4658}
+
+/* cards & grids */
+.grid-3{display:grid; gap:1.2rem}
+@media(min-width:780px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+.grid-4{display:grid; gap:1.1rem}
+@media(min-width:780px){.grid-4{grid-template-columns:repeat(4,1fr)}}
+.grid-2{display:grid; gap:1.1rem}
+@media(min-width:760px){.grid-2{grid-template-columns:repeat(2,1fr)}}
+
+.card{
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:.75rem; padding:1.35rem;
+  transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.card:hover{
+  transform:translateY(-3px); border-color:#3A4658;
+  box-shadow:0 12px 28px rgba(0,0,0,.35);
+}
+.svc-card{border-top:3px solid var(--primary)}
+.svc-card .from{font-size:1.45rem; font-weight:800; color:var(--accent); margin:.25rem 0 .45rem}
+.svc-card p{font-size:.94rem; color:var(--muted); margin:0}
+
+.addon-callout{
+  margin-top:1.2rem; padding:.85rem 1.15rem;
+  background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent);
+  border-radius:.55rem; font-size:.94rem; color:var(--muted);
+  display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+}
+.addon-callout strong{color:var(--text)}
+.addon-callout a{color:var(--accent); font-weight:700; text-decoration:none; white-space:nowrap}
+.addon-callout a:hover{text-decoration:underline}
+
+/* steps */
+ol.steps{list-style:none; margin:0; padding:0; display:grid; gap:1.1rem; counter-reset:s}
+@media(min-width:780px){ol.steps{grid-template-columns:repeat(4,1fr)}}
+ol.steps li{
+  counter-increment:s; background:var(--surface); padding:1.2rem;
+  border:1px solid var(--border); border-left:3px solid var(--primary); border-radius:.65rem;
+  transition:transform .22s ease, border-color .22s ease;
+}
+ol.steps li:hover{transform:translateY(-3px); border-color:#3A4658}
+ol.steps li::before{
+  content:"STEP 0" counter(s); display:block; font-size:.76rem; letter-spacing:.06em;
+  font-weight:800; color:var(--accent); margin-bottom:.3rem;
+}
+ol.steps b{display:block; margin-bottom:.25rem; color:var(--text)}
+ol.steps span{font-size:.92rem; color:var(--muted)}
+
+/* featured / build cards */
+.build-card{
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:.75rem; overflow:hidden; cursor:pointer;
+  display:flex; flex-direction:column;
+  transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.build-card:hover{transform:translateY(-3px); border-color:#3A4658; box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.build-thumb{
+  aspect-ratio:4/3; position:relative; overflow:hidden;
+  background:linear-gradient(135deg, rgba(56,189,248,.07), rgba(230,57,70,.05));
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:18px 18px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:1rem; text-align:center; border-bottom:1px solid var(--border);
+}
+.build-thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.bp-tag{
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:.74rem; color:var(--accent); font-weight:700;
+  border:1px dashed rgba(56,189,248,.45); padding:.25rem .6rem; border-radius:.35rem;
+  background:rgba(15,18,22,.7);
+}
+.bp-sub{font-size:.8rem; color:var(--muted); margin-top:.45rem}
+.build-body{padding:1.05rem 1.15rem 1.15rem; flex:1; display:flex; flex-direction:column}
+.build-meta{display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:.5rem}
+.badge{
+  font-size:.73rem; font-weight:700; padding:.18rem .55rem; border-radius:999px;
+  background:#1E2530; border:1px solid var(--border); color:var(--muted);
+}
+.badge.addon{background:rgba(56,189,248,.12); border-color:rgba(56,189,248,.35); color:var(--accent)}
+.badge.holo{background:rgba(230,57,70,.14); border-color:rgba(230,57,70,.35); color:#FF8A93}
+.build-body h3{margin:0 0 .35rem; font-size:1.06rem}
+.build-body p{font-size:.9rem; color:var(--muted); margin:0 0 .75rem; flex:1}
+.build-foot{
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:.84rem; font-weight:700; color:var(--accent);
+  padding-top:.65rem; border-top:1px solid var(--border);
+}
+
+/* Want something similar CTA band (adapted from image_8d0a62.png) */
+.similar-band{
+  margin-top:3.75rem;
+  background:var(--surface-alt);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:2.75rem 0;
+}
+.similar-inner{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1.5rem; flex-wrap:wrap;
+}
+.similar-inner h2{margin:0 0 .4rem; font-size:clamp(1.5rem,3.2vw,1.95rem)}
+.similar-inner p{margin:0; color:var(--muted); font-size:.98rem}
+.similar-actions{display:flex; gap:.75rem; flex-wrap:wrap; align-items:center}
+
+/* 3-column Footer (adapted from image_8cb06e.png) */
+.site-footer{
+  background:#0B0D10;
+  color:var(--muted);
+  padding:3.25rem 0 4.75rem;
+  font-size:.92rem;
+}
+.footer-grid{
+  display:grid; gap:2rem;
+  padding-bottom:2.25rem;
+  border-bottom:1px solid var(--border);
+}
+@media(min-width:760px){.footer-grid{grid-template-columns:1.35fr 1fr 1.15fr}}
+.footer-col h3{
+  color:var(--text); font-size:1rem; font-weight:750; margin:0 0 .85rem;
+}
+.footer-col p{font-size:.92rem; color:var(--muted); margin:0 0 1rem; line-height:1.65}
+.footer-links{list-style:none; margin:0; padding:0; display:grid; gap:.55rem}
+.footer-links a{text-decoration:none; color:var(--muted); transition:color .15s ease}
+.footer-links a:hover{color:var(--text)}
+.footer-bottom{padding-top:1.35rem; font-size:.86rem; color:var(--muted)}
+
+/* details / FAQ */
+details{
+  background:var(--surface); border:1px solid var(--border); border-radius:.6rem;
+  margin-bottom:.65rem; padding:.9rem 1.15rem;
+}
+summary{cursor:pointer; font-weight:650; color:var(--text)}
+details p{margin:.65rem 0 0; color:var(--muted); font-size:.95rem}
+details a{color:var(--accent)}
+
+/* multiplayer build animation states */
+[data-build]{opacity:1}
+.b-hidden{opacity:0 !important; pointer-events:none}
+.b-typing::after{
+  content:""; display:inline-block; width:2px; height:.9em;
+  background:var(--accent); margin-left:3px; vertical-align:-.08em;
+  animation:caretBlink .7s steps(1) infinite;
+}
+@keyframes caretBlink{50%{opacity:0}}
+
+#mp-stage{position:fixed; inset:0; pointer-events:none; z-index:900; overflow:hidden}
+.mp-cursor{
+  position:fixed; left:0; top:0; width:0; height:0;
+  will-change:transform; opacity:0; transition:opacity .25s ease;
+}
+.mp-cursor.active{opacity:1}
+.mp-cursor svg{width:20px; height:20px; display:block; filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+.mp-tag{
+  position:absolute; left:15px; top:16px;
+  font-size:11px; font-weight:700; line-height:1;
+  padding:3px 7px; border-radius:4px; color:#fff;
+  white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,.35);
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+.mp-box{
+  position:fixed; border:1.5px dashed; pointer-events:none;
+  background:rgba(56,189,248,.06); z-index:890; border-radius:4px;
+}
+.mp-handle{
+  position:absolute; width:6px; height:6px; background:#0F1216;
+  border:1.5px solid currentColor; border-radius:1px;
+}
+.mp-handle.tl{left:-4px; top:-4px}
+.mp-handle.tr{right:-4px; top:-4px}
+.mp-handle.bl{left:-4px; bottom:-4px}
+.mp-handle.br{right:-4px; bottom:-4px}
+.mp-dim{
+  position:absolute; left:50%; bottom:-20px; transform:translateX(-50%);
+  font-size:10px; font-weight:700; padding:2px 6px; border-radius:3px;
+  color:#fff; white-space:nowrap;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+.mp-ripple{
+  position:fixed; width:16px; height:16px; margin:-8px 0 0 -8px;
+  border-radius:50%; border:2px solid; pointer-events:none; z-index:895;
+  animation:mpRipple .45s ease-out forwards;
+}
+@keyframes mpRipple{from{transform:scale(.4); opacity:.95} to{transform:scale(2.4); opacity:0}}
+
+/* floating control pill */
+.mp-pill{
+  position:fixed; right:14px; bottom:14px; z-index:950;
+  display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+  background:var(--pill-bg); color:var(--text);
+  border:1px solid var(--border); border-radius:999px;
+  padding:6px 10px; font-size:12px; font-weight:600;
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
+  backdrop-filter:blur(8px);
+}
+.mp-status{display:inline-flex; align-items:center; gap:6px; padding:0 4px}
+.mp-dot{width:7px; height:7px; border-radius:50%; background:var(--accent); animation:mpPulse 1.2s ease infinite}
+.mp-dot.done{background:#4ADE80; animation:none}
+@keyframes mpPulse{0%,100%{opacity:1; transform:scale(1)} 50%{opacity:.45; transform:scale(.8)}}
+.mp-pill button{
+  background:transparent; color:var(--text);
+  border:1px solid var(--border); border-radius:999px;
+  padding:3px 9px; font-size:11.5px; font-weight:650; cursor:pointer;
+  font-family:inherit; transition:background .15s ease, border-color .15s ease;
+}
+.mp-pill button:hover{background:rgba(255,255,255,.08)}
+.mp-pill button.on{background:var(--primary); border-color:var(--primary); color:#fff}
+
+.calc-shell{
+  background:var(--surface); border:1px solid var(--border); border-top:3px solid var(--primary);
+  border-radius:.75rem; padding:1.35rem;
+}
+.tab-bar{display:flex; gap:.5rem; flex-wrap:wrap; border-bottom:1px solid var(--border); padding-bottom:.9rem; margin-bottom:1.2rem}
+.tab-btn{
+  background:var(--bg); color:var(--muted); border:1px solid var(--border);
+  padding:.52rem 1.05rem; border-radius:.45rem; font-weight:700; font-size:.93rem;
+  cursor:pointer; font-family:inherit; transition:all .15s ease;
+}
+.tab-btn:hover{color:var(--text); border-color:var(--accent)}
+.tab-btn.active{background:var(--primary); border-color:var(--primary); color:#fff}
+
+.calc-grid{display:grid; gap:1.5rem}
+@media(min-width:860px){.calc-grid{grid-template-columns:1.25fr .85fr; align-items:start}}
+
+.mode-toggle{
+  display:inline-flex; background:var(--bg); border:1px solid var(--border);
+  border-radius:.45rem; padding:3px; margin-bottom:1rem; gap:3px;
+}
+.mode-btn{
+  border:0; background:transparent; color:var(--muted); font-weight:700;
+  font-size:.85rem; padding:.42rem .85rem; border-radius:.32rem; cursor:pointer;
+  font-family:inherit; transition:all .15s ease;
+}
+.mode-btn.active{background:var(--primary); color:#fff}
+
+.form-grid{display:grid; gap:.85rem; grid-template-columns:1fr}
+@media(min-width:560px){.form-grid.two{grid-template-columns:1fr 1fr}}
+@media(min-width:560px){.form-grid.three{grid-template-columns:1fr 1fr 1fr}}
+.field label{display:block; font-size:.86rem; font-weight:650; margin-bottom:.3rem; color:var(--text)}
+.field input[type="number"], .field select{
+  width:100%; padding:.56rem .7rem; border-radius:.42rem;
+  border:1px solid var(--border); background:var(--bg); color:var(--text);
+  font-size:.95rem; font-family:inherit;
+}
+.field input:focus, .field select:focus{outline:2px solid var(--accent); outline-offset:1px}
+.check-group{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.35rem}
+.check-group label{
+  display:inline-flex; align-items:center; gap:.42rem; font-size:.88rem; font-weight:600;
+  background:var(--bg); border:1px solid var(--border); padding:.42rem .75rem;
+  border-radius:.4rem; cursor:pointer; color:var(--text);
+}
+.check-group input{accent-color:var(--primary)}
+
+/* Hardware Add-Ons compact row */
+.addons-box{
+  margin-top:1rem; padding:.9rem 1rem;
+  background:var(--surface-alt); border:1px solid var(--border); border-radius:.55rem;
+}
+.addons-box-title{
+  font-size:.84rem; font-weight:750; color:var(--accent);
+  text-transform:uppercase; letter-spacing:.05em; margin-bottom:.65rem;
+}
+
+.warn-box{
+  display:none; margin:.75rem 0; padding:.65rem .85rem; border-radius:.42rem;
+  background:var(--warn-bg); color:var(--warn-ink); border:1px solid var(--warn-line);
+  font-size:.86rem; font-weight:600;
+}
+.warn-box.show{display:block}
+
+.result-card{
+  background:var(--surface-alt); border:1px solid var(--border); border-radius:.65rem; padding:1.25rem;
+}
+.est-label{font-size:.8rem; font-weight:750; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+.est-price{font-size:2.4rem; font-weight:850; color:var(--accent); line-height:1.1; margin:.25rem 0 .45rem}
+.est-note{font-size:.86rem; color:var(--muted); margin-bottom:.9rem}
+.split-box{
+  border-top:1px solid var(--border); padding-top:.75rem; margin-top:.75rem;
+  font-size:.9rem; display:grid; gap:.38rem;
+}
+.split-row{display:flex; justify-content:space-between; gap:.5rem}
+.split-row span{color:var(--muted)}
+.disc-pill{
+  display:inline-block; font-size:.76rem; font-weight:700; padding:.22rem .6rem;
+  border-radius:999px; background:rgba(56,189,248,.14); border:1px solid rgba(56,189,248,.35);
+  color:var(--accent); margin-bottom:.5rem; margin-right:.35rem;
+}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.copy-feedback{font-size:.84rem; font-weight:700; color:#4ADE80; min-height:1.2em; margin-top:.45rem}
+
+/* mobile menu button (hidden on desktop) */
+.nav-toggle{
+  display:none; align-items:center; justify-content:center;
+  background:var(--surface); color:var(--text);
+  border:1px solid var(--border); border-radius:.45rem;
+  width:40px; height:40px; font-size:1.2rem; cursor:pointer;
+  font-family:inherit; line-height:1;
+}
+.nav-toggle:hover{border-color:var(--accent)}
+
+/* footer spacing fix */
+.site-footer{margin-top:4rem; border-top:1px solid var(--border)}
+.similar-band + .site-footer{margin-top:0; border-top:0}
+
+@media (max-width:780px){
+  .site-nav .wrap{padding-top:.55rem; padding-bottom:.55rem; gap:.5rem}
+  .nav-toggle{display:inline-flex}
+  .nav-links{
+    display:none; flex-basis:100%; flex-direction:column; align-items:stretch;
+    gap:.3rem; padding:.65rem 0 .25rem; border-top:1px solid var(--border); margin-top:.35rem;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.6rem .75rem; font-size:.96rem}
+  .nav-links a.nav-cta{margin-left:0; text-align:center; margin-top:.2rem}
+  .hero{padding:2.1rem 0 .6rem}
+  section{padding:2.35rem 0 0}
+  section.alt-sec{padding:2.2rem 0; margin-top:2.35rem}
+  .site-footer{margin-top:3rem; padding:2.5rem 0 5.25rem}
+  .mp-pill{
+    left:10px; right:10px; bottom:10px; justify-content:center;
+    padding:5px 8px; gap:5px; font-size:11px; border-radius:.75rem;
+  }
+  .mp-pill button{padding:3px 7px; font-size:11px}
+}
+
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="wrap">
+    <a class="nav-brand" href="index.html"><span class="dot" aria-hidden="true"></span>3D Print Studio</a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html">Home</a><a href="examples.html">Example Builds</a><a href="materials.html">Materials & Add-Ons</a><a href="calculator.html" class="active">Calculator</a><a href="faq.html">FAQ</a><a href="https://m.me/ixulrxvhbh95" class="nav-cta" target="_blank" rel="noopener noreferrer">Message Us</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 data-build="type">Pricing calculator</h1>
+    <p class="lead" data-build="box">Get a quick ballpark estimate before messaging. Estimates are slightly conservative—your written quote after we check your file is usually the same or lower.</p>
+  </div>
+</header>
+
+<main>
+<section id="estimator">
+  <div class="wrap">
+    <h2 data-build="type">Quick estimate</h2>
+    <div class="calc-shell" data-build="box">
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="print" role="tab" aria-selected="true">3D Printing</button>
+        <button type="button" class="tab-btn" data-tab="cad" role="tab" aria-selected="false">CAD / Modeling</button>
+        <button type="button" class="tab-btn" data-tab="post" role="tab" aria-selected="false">Post-Processing</button>
+      </div>
+
+      <div class="calc-grid">
+        <div>
+          <!-- 3D PRINT TAB -->
+          <div class="tab-panel active" id="panel-print">
+            <div class="mode-toggle" role="group" aria-label="3D print input mode">
+              <button type="button" class="mode-btn active" id="mode-dims">By Dimensions (mm)</button>
+              <button type="button" class="mode-btn" id="mode-grams">By Grams (Slicer)</button>
+            </div>
+
+            <div id="print-dims-wrap">
+              <div class="form-grid three">
+                <div class="field"><label for="p-len">Length (mm)</label><input type="number" id="p-len" value="60" min="5" max="500"></div>
+                <div class="field"><label for="p-wid">Width (mm)</label><input type="number" id="p-wid" value="50" min="5" max="500"></div>
+                <div class="field"><label for="p-hgt">Height (mm)</label><input type="number" id="p-hgt" value="30" min="2" max="500"></div>
+              </div>
+              <div class="warn-box" id="dim-warn">Note: One or more dimensions exceed the Bambu Lab A1 mini bed limit (180 × 180 × 180 mm). Larger parts can be split into pieces—message us for a custom quote.</div>
+              <div class="form-grid two" style="margin-top:.85rem">
+                <div class="field">
+                  <label for="p-density">Part Type / Density</label>
+                  <select id="p-density">
+                    <option value="hollow">Hollow / Thin Shell (enclosure, cover)</option>
+                    <option value="standard" selected>Standard Functional Part (brackets, mounts)</option>
+                    <option value="dense">Dense / Heavy Load (gears, solid blocks)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="p-mat-d">Material</label>
+                  <select id="p-mat-d">
+                    <option value="PLA+">PLA / PLA+</option>
+                    <option value="PETG">PETG</option>
+                    <option value="TPU 95A">TPU95A (Flexible)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div id="print-grams-wrap" style="display:none">
+              <div class="form-grid three">
+                <div class="field"><label for="p-grams">Filament (g)</label><input type="number" id="p-grams" value="50" min="1" max="5000"></div>
+                <div class="field"><label for="p-hours">Print Time (hr)</label><input type="number" id="p-hours" value="3" min="0.1" step="0.1" max="100"></div>
+                <div class="field">
+                  <label for="p-mat-g">Material</label>
+                  <select id="p-mat-g">
+                    <option value="PLA+">PLA / PLA+</option>
+                    <option value="PETG">PETG</option>
+                    <option value="TPU 95A">TPU95A (Flexible)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid two" style="margin-top:.85rem">
+              <div class="field"><label for="p-qty">Quantity (copies)</label><input type="number" id="p-qty" value="1" min="1" max="100"></div>
+              <div class="field">
+                <label for="p-rush">Turnaround</label>
+                <select id="p-rush">
+                  <option value="Standard">Standard Queue</option>
+                  <option value="24-hour">24-Hour Rush</option>
+                  <option value="Same-day">Same-Day / Priority Rush</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="addons-box">
+              <div class="addons-box-title">Hardware Add-Ons (Optional)</div>
+              <div class="form-grid three">
+                <div class="field"><label for="a-nfc">NFC Tags (qty)</label><input type="number" id="a-nfc" value="0" min="0" max="50"></div>
+                <div class="field"><label for="a-mag">Magnets (qty)</label><input type="number" id="a-mag" value="0" min="0" max="100"></div>
+                <div class="field"><label for="a-click">Clicker Switches (qty)</label><input type="number" id="a-click" value="0" min="0" max="50"></div>
+              </div>
+            </div>
+
+            <div class="warn-box" id="qty-warn">Ordering 21+ copies? We'll prepare a custom manual batch quote for you on Messenger.</div>
+          </div>
+
+          <!-- CAD TAB -->
+          <div class="tab-panel" id="panel-cad">
+            <div class="form-grid two">
+              <div class="field">
+                <label for="c-tier">Complexity</label>
+                <select id="c-tier">
+                  <option value="minor">Minor Edit (resizing, hole tweak)</option>
+                  <option value="simple" selected>Simple Custom Design (bracket, stand)</option>
+                  <option value="moderate">Moderate Engineering Part (enclosure, mounts)</option>
+                  <option value="complex">Complex Assembly (multi-part mechanism)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="c-measure">Measurement / Reverse Engineering</label>
+                <select id="c-measure">
+                  <option value="none">None (dimensions provided)</option>
+                  <option value="moderate">Moderate measurement</option>
+                  <option value="detailed">Detailed reverse engineering</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="c-rev">Extra Revision Rounds</label>
+                <input type="number" id="c-rev" value="0" min="0" max="10">
+              </div>
+              <div class="field">
+                <label for="c-rush">Turnaround</label>
+                <select id="c-rush">
+                  <option value="Standard">Standard</option>
+                  <option value="24-hour">24-Hour Rush</option>
+                  <option value="Same-day">Same-Day Rush</option>
+                  <option value="Urgent">Emergency / Overnight</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- POST-PROCESS TAB -->
+          <div class="tab-panel" id="panel-post">
+            <div class="form-grid two">
+              <div class="field">
+                <label for="f-sand">Sanding</label>
+                <select id="f-sand">
+                  <option value="none">None</option>
+                  <option value="light">Light Sanding</option>
+                  <option value="full">Full Sanding / Smoothing</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-paint">Painting</label>
+                <select id="f-paint">
+                  <option value="none">None</option>
+                  <option value="basic">Basic 1-Color Acrylic</option>
+                  <option value="multi">Multi-Color / Masked Paint</option>
+                  <option value="detailed">Detailed Paint (starting)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-clear">Clear Coat</label>
+                <select id="f-clear">
+                  <option value="none">None</option>
+                  <option value="small">Small Part</option>
+                  <option value="medium">Medium Part</option>
+                  <option value="large">Large Part</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-glue">Glue Assembly</label>
+                <select id="f-glue">
+                  <option value="none">None</option>
+                  <option value="simple">Simple Assembly</option>
+                  <option value="moderate">Moderate Assembly</option>
+                  <option value="complex">Complex Assembly</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-rush">Turnaround</label>
+                <select id="f-rush">
+                  <option value="Standard">Standard</option>
+                  <option value="24-hour">24-Hour Rush</option>
+                  <option value="Same-day">Same-Day Rush</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-top:.85rem">
+              <label>Add-ons &amp; Modifiers</label>
+              <div class="check-group">
+                <label><input type="checkbox" id="f-primer"> Primer</label>
+                <label><input type="checkbox" id="f-large"> Large Surface</label>
+                <label><input type="checkbox" id="f-diff"> Difficult Geometry</label>
+                <label><input type="checkbox" id="f-smooth"> Very Smooth Finish</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE RESULT SIDEBAR -->
+        <aside class="result-card" aria-live="polite">
+          <div id="est-badge-wrap"></div>
+          <div class="est-label" id="est-title">Estimated 3D Print</div>
+          <div class="est-price" id="est-price">₱0</div>
+          <p class="est-note" id="est-note">Ballpark estimate only. Final written quote is confirmed after checking your file.</p>
+          <div class="split-box" id="est-split"></div>
+          <div class="btn-row" style="margin-top:1rem">
+            <button type="button" class="btn alt" id="copy-est" style="width:100%">Copy Estimate for Messenger</button>
+            <a class="btn" href="https://m.me/ixulrxvhbh95" target="_blank" rel="noopener noreferrer" style="width:100%">Order via Messenger</a>
+          </div>
+          <div class="copy-feedback" id="copy-feedback"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="policies">
+  <div class="wrap">
+    <h2 data-build="type">Payment &amp; service policies</h2>
+    <p class="sec-sub" data-build="box">Clear, upfront rules so there are no surprises before or after printing.</p>
+    <div class="grid-2">
+      <div class="card" data-build="box">
+        <h3>Payment splits</h3>
+        <p class="muted" style="margin:0; font-size:.94rem"><strong style="color:var(--text)">3D Print &amp; Finishing:</strong> Below ₱300 is full payment before printing. ₱300 and above is 50% down to start, 50% before release.<br><strong style="color:var(--text)">CAD:</strong> Below ₱500 is 50% down / 50% before final files. ₱500+ is 50% down, 25% after first usable draft, 25% before final files.</p>
+      </div>
+      <div class="card" data-build="box">
+        <h3>Free checkup &amp; revisions</h3>
+        <p class="muted" style="margin:0; font-size:.94rem">Every print file gets 1 free checkup before quoting. CAD includes 1 revision for Minor Edits and 2 revisions for Simple, Moderate, and Complex designs.</p>
+      </div>
+      <div class="card" data-build="box">
+        <h3>Test prints &amp; failures</h3>
+        <p class="muted" style="margin:0; font-size:.94rem">Test prints are charged separately unless a reprint is caused by our own CAD or printing mistake. If a checked print fails with a major error, you pay half and keep the print.</p>
+      </div>
+      <div class="card" data-build="box">
+        <h3>Cancellations &amp; refunds</h3>
+        <p class="muted" style="margin:0; font-size:.94rem">Cancel before printing starts for a full refund. Once printing has started, orders under ₱300 receive a 50% refund, and for orders ₱300+, the down payment is non-refundable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid" data-build="box">
+      <div class="footer-col">
+        <h3>3D Print Studio</h3>
+        <p>Custom FDM 3D Printing (PRT), CAD Modeling (CAD), and Post-Processing (PST) on a Bambu Lab A1 mini (up to 180 × 180 × 180 mm).</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="examples.html">Example Builds</a></li>
+          <li><a href="materials.html">Filaments, Plates &amp; Add-Ons</a></li>
+          <li><a href="calculator.html">Pricing Calculator</a></li>
+          <li><a href="faq.html">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Ready to Print?</h3>
+        <p>Send your STL/3MF file, MakerWorld link, or CAD idea directly on Messenger.</p>
+        <a class="btn" href="https://m.me/ixulrxvhbh95" target="_blank" rel="noopener noreferrer">Message Us</a>
+      </div>
+    </div>
+    <div class="footer-bottom" data-build="box">&copy; 2026 3D Print Studio &bull; Bambu Lab A1 mini Service</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  const BUFFER = 1.10; // Silent +10% buffer so official written quotes come in lower
+  const ADDON_RATES = { nfc: 5, mag: 5, click: 4 };
+  let activeTab = "print";
+  let printMode = "dims";
+  let lastSummary = "";
+
+  const round5 = v => Math.round(v / 5) * 5;
+  const php = v => "₱" + Math.round(v).toLocaleString("en-PH");
+
+  function riskRate(h){
+    if (h <= 2) return 0.05;
+    if (h <= 4) return 0.07;
+    if (h <= 8) return 0.10;
+    if (h <= 12) return 0.14;
+    if (h <= 16) return 0.20;
+    return 0.25;
+  }
+
+  function batchDisc(q){
+    if (q <= 2) return 0;
+    if (q <= 5) return 0.05;
+    if (q <= 10) return 0.08;
+    return 0.10;
+  }
+
+  function calcPrint(){
+    const qty = Math.max(1, parseInt(document.getElementById("p-qty").value || "1", 10));
+    const rush = document.getElementById("p-rush").value;
+    const nfcQty = Math.max(0, parseInt(document.getElementById("a-nfc").value || "0", 10));
+    const magQty = Math.max(0, parseInt(document.getElementById("a-mag").value || "0", 10));
+    const clickQty = Math.max(0, parseInt(document.getElementById("a-click").value || "0", 10));
+    document.getElementById("qty-warn").classList.toggle("show", qty >= 21);
+
+    let grams = 0, hours = 0, mat = "PLA+", modeLabel = "";
+    if (printMode === "dims"){
+      const L = Math.max(1, parseFloat(document.getElementById("p-len").value || "0"));
+      const W = Math.max(1, parseFloat(document.getElementById("p-wid").value || "0"));
+      const H = Math.max(1, parseFloat(document.getElementById("p-hgt").value || "0"));
+      mat = document.getElementById("p-mat-d").value;
+      const dens = document.getElementById("p-density").value;
+      document.getElementById("dim-warn").classList.toggle("show", L > 180 || W > 180 || H > 180);
+
+      const volCm3 = (L * W * H) / 1000;
+      const fillFactor = dens === "hollow" ? 0.18 : dens === "dense" ? 0.48 : 0.30;
+      const matDensity = mat === "PETG" ? 1.27 : mat === "TPU 95A" ? 1.21 : 1.24;
+      const perPartGrams = Math.max(4, volCm3 * fillFactor * matDensity);
+      const rateGPerHr = mat === "TPU 95A" ? 11 : mat === "PETG" ? 16 : 19;
+      grams = perPartGrams * qty;
+      hours = Math.max(0.35, grams / rateGPerHr);
+      modeLabel = `${L}×${W}×${H} mm (${dens})`;
+    } else {
+      grams = Math.max(1, parseFloat(document.getElementById("p-grams").value || "0"));
+      hours = Math.max(0.1, parseFloat(document.getElementById("p-hours").value || "0"));
+      mat = document.getElementById("p-mat-g").value;
+      modeLabel = `${grams} g, ${hours} hr (slicer)`;
+    }
+
+    const matRate = mat === "PETG" ? 1.75 : mat === "TPU 95A" ? 2.50 : 1.50;
+    const base = grams * matRate + hours * 15.0;
+    const withRisk = base * (1 + riskRate(hours));
+    const disc = batchDisc(qty);
+    const afterDisc = Math.max(50, withRisk * (1 - disc));
+    const rushMult = rush === "24-hour" ? 1.20 : rush === "Same-day" ? 1.35 : 1.0;
+    const addonCost = (nfcQty * ADDON_RATES.nfc) + (magQty * ADDON_RATES.mag) + (clickQty * ADDON_RATES.click);
+    const est = round5((afterDisc * rushMult + addonCost) * BUFFER);
+
+    const addonsList = [];
+    if (nfcQty > 0) addonsList.push(`${nfcQty}× NFC Tag`);
+    if (magQty > 0) addonsList.push(`${magQty}× Magnet`);
+    if (clickQty > 0) addonsList.push(`${clickQty}× Clicker Switch`);
+
+    let badges = "";
+    if (disc > 0) badges += `<span class="disc-pill">${Math.round(disc*100)}% batch discount</span>`;
+    if (addonsList.length) badges += `<span class="disc-pill">Includes hardware add-ons</span>`;
+    document.getElementById("est-badge-wrap").innerHTML = badges;
+
+    document.getElementById("est-title").textContent = "Estimated 3D Print";
+    document.getElementById("est-price").textContent = qty >= 21 ? `${php(est)}+` : php(est);
+    document.getElementById("est-note").textContent = addonsList.length
+      ? `Includes: ${addonsList.join(", ")}. Exact quote confirmed after slicing your file.`
+      : "Ballpark estimate (slightly conservative). Exact quote confirmed once we slice your file.";
+
+    const split = document.getElementById("est-split");
+    if (est < 300){
+      split.innerHTML = `
+        <div class="split-row"><span>Upfront (Full before printing)</span><b>${php(est)}</b></div>
+        <div class="split-row"><span>Remaining on release</span><b>₱0</b></div>
+      `;
+    } else {
+      const half = Math.round(est / 2);
+      split.innerHTML = `
+        <div class="split-row"><span>50% Down payment to start</span><b>${php(half)}</b></div>
+        <div class="split-row"><span>50% Before release / pickup</span><b>${php(est - half)}</b></div>
+      `;
+    }
+
+    const addonLine = addonsList.length ? `
+- Hardware Add-Ons: ${addonsList.join(", ")}` : "";
+    lastSummary = `Hi! I'd like a 3D print quote:
+- Service: 3D Printing (${mat})
+- Size/Slicer: ${modeLabel}
+- Quantity: ${qty}${addonLine}
+- Turnaround: ${rush}
+- Website Estimate: ~${php(est)}`;
+  }
+
+  function calcCAD(){
+    const tier = document.getElementById("c-tier").value;
+    const measure = document.getElementById("c-measure").value;
+    const extraRev = Math.max(0, parseInt(document.getElementById("c-rev").value || "0", 10));
+    const rush = document.getElementById("c-rush").value;
+
+    const baseMap = { minor: 125, simple: 250, moderate: 475, complex: 700 };
+    const labelMap = { minor: "Minor Edit", simple: "Simple Custom Design", moderate: "Moderate Engineering Part", complex: "Complex Assembly" };
+    const inclRev = tier === "minor" ? 1 : 2;
+    const base = baseMap[tier];
+    const revFee = extraRev * base * 0.20;
+    const measFee = measure === "moderate" ? 50 : measure === "detailed" ? 100 : 0;
+    const rushMult = rush === "24-hour" ? 1.30 : rush === "Same-day" ? 1.50 : rush === "Urgent" ? 1.75 : 1.0;
+    const est = round5((base + revFee + measFee) * rushMult * BUFFER);
+
+    document.getElementById("est-badge-wrap").innerHTML = `<span class="disc-pill">${inclRev} revision(s) included</span>`;
+    document.getElementById("est-title").textContent = "Estimated CAD / Modeling";
+    document.getElementById("est-price").textContent = tier === "complex" ? `${php(est)}+` : php(est);
+    document.getElementById("est-note").textContent = "Ballpark estimate. Editable source file (e.g. STEP) available on request.";
+
+    const split = document.getElementById("est-split");
+    if (est < 500){
+      const half = Math.round(est / 2);
+      split.innerHTML = `
+        <div class="split-row"><span>50% Down payment</span><b>${php(half)}</b></div>
+        <div class="split-row"><span>50% Before final files</span><b>${php(est - half)}</b></div>
+      `;
+    } else {
+      const p50 = Math.round(est * 0.5);
+      const p25 = Math.round(est * 0.25);
+      split.innerHTML = `
+        <div class="split-row"><span>50% Down payment</span><b>${php(p50)}</b></div>
+        <div class="split-row"><span>25% After first usable draft</span><b>${php(p25)}</b></div>
+        <div class="split-row"><span>25% Before final files</span><b>${php(est - p50 - p25)}</b></div>
+      `;
+    }
+
+    lastSummary = `Hi! I'd like a CAD quote:
+- Tier: ${labelMap[tier]}
+- Measurement: ${measure}
+- Extra revisions: ${extraRev}
+- Turnaround: ${rush}
+- Website Estimate: ~${php(est)}`;
+  }
+
+  function calcPost(){
+    const sand = document.getElementById("f-sand").value;
+    const paint = document.getElementById("f-paint").value;
+    const clear = document.getElementById("f-clear").value;
+    const glue = document.getElementById("f-glue").value;
+    const rush = document.getElementById("f-rush").value;
+    const primer = document.getElementById("f-primer").checked;
+    const large = document.getElementById("f-large").checked;
+    const diff = document.getElementById("f-diff").checked;
+    const smooth = document.getElementById("f-smooth").checked;
+
+    let total = 0;
+    const items = [];
+    if (sand === "light") { total += 50; items.push("light sanding"); }
+    if (sand === "full") { total += 100; items.push("full sanding"); }
+    if (primer) { total += 50; items.push("primer"); }
+    if (paint === "basic") { total += 100; items.push("1-color paint"); }
+    if (paint === "multi") { total += 200; items.push("multi-color paint"); }
+    if (paint === "detailed") { total += 300; items.push("detailed paint"); }
+    if (clear === "small") { total += 40; items.push("small clear coat"); }
+    if (clear === "medium") { total += 60; items.push("medium clear coat"); }
+    if (clear === "large") { total += 100; items.push("large clear coat"); }
+    if (glue === "simple") { total += 30; items.push("simple glue assembly"); }
+    if (glue === "moderate") { total += 50; items.push("moderate glue assembly"); }
+    if (glue === "complex") { total += 80; items.push("complex glue assembly"); }
+    if (large) { total += 50; items.push("large surface"); }
+    if (diff) { total += 75; items.push("difficult geometry"); }
+    if (smooth) { total += 75; items.push("very smooth finish"); }
+
+    const rushMult = rush === "24-hour" ? 1.30 : rush === "Same-day" ? 1.50 : 1.0;
+    const est = total > 0 ? round5(total * rushMult * BUFFER) : 0;
+
+    document.getElementById("est-badge-wrap").innerHTML = "";
+    document.getElementById("est-title").textContent = "Estimated Post-Processing";
+    document.getElementById("est-price").textContent = paint === "detailed" && est > 0 ? `${php(est)}+` : php(est);
+    document.getElementById("est-note").textContent = items.length ? `Includes: ${items.join(", ")}.` : "Select finishing options on the left to see an estimate.";
+
+    const split = document.getElementById("est-split");
+    if (est === 0){
+      split.innerHTML = "";
+    } else if (est < 300){
+      split.innerHTML = `<div class="split-row"><span>Full payment before work</span><b>${php(est)}</b></div>`;
+    } else {
+      const half = Math.round(est / 2);
+      split.innerHTML = `
+        <div class="split-row"><span>50% Down payment</span><b>${php(half)}</b></div>
+        <div class="split-row"><span>50% Before release</span><b>${php(est - half)}</b></div>
+      `;
+    }
+
+    lastSummary = `Hi! I'd like a finishing quote:
+- Work: ${items.join(", ") || "TBD"}
+- Turnaround: ${rush}
+- Website Estimate: ~${php(est)}`;
+  }
+
+  function recalc(){
+    if (activeTab === "print") calcPrint();
+    else if (activeTab === "cad") calcCAD();
+    else calcPost();
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (window.mpPauseAutoScroll) window.mpPauseAutoScroll();
+      activeTab = btn.dataset.tab;
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("panel-" + activeTab).classList.add("active");
+      recalc();
+    });
+  });
+
+  const modeDims = document.getElementById("mode-dims");
+  const modeGrams = document.getElementById("mode-grams");
+  function setPrintMode(m){
+    if (window.mpPauseAutoScroll) window.mpPauseAutoScroll();
+    printMode = m;
+    modeDims.classList.toggle("active", m === "dims");
+    modeGrams.classList.toggle("active", m === "grams");
+    document.getElementById("print-dims-wrap").style.display = m === "dims" ? "block" : "none";
+    document.getElementById("print-grams-wrap").style.display = m === "grams" ? "block" : "none";
+    recalc();
+  }
+  modeDims.addEventListener("click", () => setPrintMode("dims"));
+  modeGrams.addEventListener("click", () => setPrintMode("grams"));
+
+  document.querySelectorAll("#estimator input, #estimator select").forEach(el => {
+    el.addEventListener("input", () => { if (window.mpPauseAutoScroll) window.mpPauseAutoScroll(); recalc(); });
+    el.addEventListener("change", () => { if (window.mpPauseAutoScroll) window.mpPauseAutoScroll(); recalc(); });
+  });
+
+  document.getElementById("copy-est").addEventListener("click", async () => {
+    const fb = document.getElementById("copy-feedback");
+    try {
+      await navigator.clipboard.writeText(lastSummary);
+      fb.textContent = "Copied! Paste it right into Messenger.";
+    } catch {
+      fb.textContent = "Copy blocked by browser—just screenshot or message your specs.";
+    }
+    setTimeout(() => fb.textContent = "", 3200);
+  });
+
+  recalc();
+})();
+</script>
+
+
+<div id="mp-stage" aria-hidden="true"></div>
+<div class="mp-pill" role="region" aria-label="Page build animation controls">
+  <span class="mp-status"><span class="mp-dot" id="mp-dot"></span><span id="mp-label">Building...</span></span>
+  <button type="button" id="mp-auto" class="on" aria-pressed="true">Auto-scroll: ON</button>
+  <button type="button" id="mp-speed" aria-pressed="false">2x</button>
+  <button type="button" id="mp-skip">Skip</button>
+  <button type="button" id="mp-replay">Replay</button>
+</div>
+
+<script>
+(function(){
+  const EDITORS = [
+    { name: 'Layout', color: '#38BDF8' },
+    { name: 'CAD',    color: '#E63946' },
+    { name: 'Copy',   color: '#A78BFA' },
+    { name: 'Slicer', color: '#3B82F6' },
+    { name: 'QA',     color: '#34D399' }
+  ];
+
+  const stage = document.getElementById('mp-stage');
+  const dotEl = document.getElementById('mp-dot');
+  const labelEl = document.getElementById('mp-label');
+  const autoBtn = document.getElementById('mp-auto');
+  const speedBtn = document.getElementById('mp-speed');
+  const skipBtn = document.getElementById('mp-skip');
+  const replayBtn = document.getElementById('mp-replay');
+
+  let speed = 1;
+  let autoScroll = true;
+  let runId = 0;
+  let building = false;
+  let rewinding = false;
+  let builtCount = 0;
+  let totalCount = 0;
+  let treadmillRaf = null;
+  let lastTs = 0;
+  let currentVel = 0;
+  let scrollYFloat = 0;
+  let userPausedAuto = false;
+
+  const cursors = EDITORS.map((ed, idx) => {
+    const el = document.createElement('div');
+    el.className = 'mp-cursor';
+    el.innerHTML = `<svg viewBox="0 0 24 24" fill="${ed.color}" stroke="#0F1216" stroke-width="1.5"><path d="M4 3l7.2 17 2.6-6.2L20 11.2 4 3z"/></svg><span class="mp-tag" style="background:${ed.color}">${ed.name}</span>`;
+    stage.appendChild(el);
+    return { ...ed, el, x: 60 + idx * 140, y: 80 + (idx % 2) * 50, busy: false };
+  });
+
+  function setStatus(text, isDone){
+    labelEl.textContent = text;
+    dotEl.classList.toggle('done', !!isDone);
+  }
+
+  function updateAutoBtn(){
+    autoBtn.textContent = autoScroll ? 'Auto-scroll: ON' : 'Auto-scroll: OFF';
+    autoBtn.classList.toggle('on', autoScroll);
+    autoBtn.setAttribute('aria-pressed', String(autoScroll));
+  }
+
+  function stopAutoScroll(byUser){
+    if (!autoScroll && !rewinding) return;
+    autoScroll = false;
+    if (byUser) userPausedAuto = true;
+    rewinding = false;
+    updateAutoBtn();
+  }
+
+  window.mpPauseAutoScroll = function(){ stopAutoScroll(true); };
+  window.mpRevealNow = function(el){
+    if (!el) return;
+    el.classList.remove('b-hidden', 'b-typing');
+    el.dataset.mpDone = '1';
+    if (el.dataset.mpText !== undefined) el.textContent = el.dataset.mpText;
+  };
+
+  window.addEventListener('wheel', () => stopAutoScroll(true), { passive: true });
+  window.addEventListener('touchmove', () => stopAutoScroll(true), { passive: true });
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowDown','ArrowUp','PageDown','PageUp','Space','Home','End'].includes(e.code)) {
+      stopAutoScroll(true);
+    }
+  });
+
+  autoBtn.addEventListener('click', () => {
+    autoScroll = !autoScroll;
+    userPausedAuto = !autoScroll;
+    updateAutoBtn();
+    if (autoScroll && building) {
+      scrollYFloat = window.scrollY;
+      lastTs = 0;
+      startTreadmill();
+    }
+  });
+
+  speedBtn.addEventListener('click', () => {
+    speed = speed === 1 ? 2 : 1;
+    speedBtn.classList.toggle('on', speed === 2);
+    speedBtn.setAttribute('aria-pressed', String(speed === 2));
+  });
+
+  function sleep(ms, myRun){
+    return new Promise((resolve) => {
+      let elapsed = 0;
+      let prev = performance.now();
+      function tick(now){
+        if (myRun !== runId) return resolve(false);
+        elapsed += (now - prev) * speed;
+        prev = now;
+        if (elapsed >= ms) return resolve(true);
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  function moveCursor(cur, tx, ty, durMs, myRun){
+    return new Promise((resolve) => {
+      const sx = cur.x, sy = cur.y;
+      let elapsed = 0;
+      let prev = performance.now();
+      cur.el.classList.add('active');
+      function step(now){
+        if (myRun !== runId) return resolve(false);
+        elapsed += (now - prev) * speed;
+        prev = now;
+        const t = Math.min(1, elapsed / durMs);
+        const e = t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;
+        cur.x = sx + (tx - sx) * e;
+        cur.y = sy + (ty - sy) * e;
+        cur.el.style.transform = `translate3d(${cur.x}px, ${cur.y}px, 0)`;
+        if (t >= 1) return resolve(true);
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  function spawnRipple(x, y, color){
+    const r = document.createElement('div');
+    r.className = 'mp-ripple';
+    r.style.left = x + 'px';
+    r.style.top = y + 'px';
+    r.style.borderColor = color;
+    stage.appendChild(r);
+    setTimeout(() => r.remove(), 480);
+  }
+
+  async function typeHeading(el, cur, myRun){
+    const full = el.dataset.mpText || el.textContent;
+    const rect = el.getBoundingClientRect();
+    const tx = Math.max(20, Math.min(window.innerWidth - 60, rect.left + 12));
+    const ty = Math.max(60, Math.min(window.innerHeight - 60, rect.top + rect.height / 2));
+    if (!(await moveCursor(cur, tx, ty, 440 + Math.random()*140, myRun))) return;
+    spawnRipple(cur.x, cur.y, cur.color);
+    el.textContent = '';
+    el.classList.remove('b-hidden');
+    el.classList.add('b-typing');
+    for (let i = 1; i <= full.length; i++){
+      if (myRun !== runId) return;
+      el.textContent = full.slice(0, i);
+      const r2 = el.getBoundingClientRect();
+      const cx = Math.min(window.innerWidth - 40, r2.left + Math.min(r2.width, (i / Math.max(1, full.length)) * r2.width));
+      const cy = Math.max(55, Math.min(window.innerHeight - 40, r2.top + r2.height * 0.55));
+      cur.x = cx; cur.y = cy;
+      cur.el.style.transform = `translate3d(${cur.x}px, ${cur.y}px, 0)`;
+      if (!(await sleep(32 + Math.random()*12, myRun))) return;
+    }
+    el.classList.remove('b-typing');
+    el.dataset.mpDone = '1';
+  }
+
+  async function drawBox(el, cur, myRun){
+    const r0 = el.getBoundingClientRect();
+    const sx = Math.max(12, Math.min(window.innerWidth - 30, r0.left));
+    const sy = Math.max(52, Math.min(window.innerHeight - 30, r0.top));
+    if (!(await moveCursor(cur, sx, sy, 460 + Math.random()*150, myRun))) return;
+    spawnRipple(cur.x, cur.y, cur.color);
+
+    const box = document.createElement('div');
+    box.className = 'mp-box';
+    box.style.borderColor = cur.color;
+    box.style.color = cur.color;
+    box.innerHTML = '<span class="mp-handle tl"></span><span class="mp-handle tr"></span><span class="mp-handle bl"></span><span class="mp-handle br"></span><span class="mp-dim" style="background:'+cur.color+'">0 × 0 px</span>';
+    const dimEl = box.querySelector('.mp-dim');
+    stage.appendChild(box);
+
+    const dur = 380 + Math.random()*130;
+    let elapsed = 0;
+    let prev = performance.now();
+
+    await new Promise((resolve) => {
+      function step(now){
+        if (myRun !== runId) { box.remove(); return resolve(false); }
+        elapsed += (now - prev) * speed;
+        prev = now;
+        const t = Math.min(1, elapsed / dur);
+        const e = 1 - Math.pow(1 - t, 3);
+        const rr = el.getBoundingClientRect();
+        const w = Math.max(4, rr.width * e);
+        const h = Math.max(4, rr.height * e);
+        box.style.left = rr.left + 'px';
+        box.style.top = rr.top + 'px';
+        box.style.width = w + 'px';
+        box.style.height = h + 'px';
+        dimEl.textContent = `${Math.round(w)} × ${Math.round(h)} px`;
+        cur.x = rr.left + w;
+        cur.y = rr.top + h;
+        cur.el.style.transform = `translate3d(${cur.x}px, ${cur.y}px, 0)`;
+        if (t >= 1) return resolve(true);
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+
+    if (myRun !== runId) { box.remove(); return; }
+    el.classList.remove('b-hidden');
+    el.dataset.mpDone = '1';
+    await sleep(110, myRun);
+    box.remove();
+  }
+
+  async function rewindToTop(myRun){
+    if (!autoScroll || myRun !== runId) return;
+    rewinding = true;
+    setStatus('Rewinding...', false);
+    const startY = window.scrollY;
+    if (startY <= 4) {
+      rewinding = false;
+      setStatus('Done', true);
+      return;
+    }
+    const dur = 760;
+    let elapsed = 0;
+    let prev = performance.now();
+    await new Promise((resolve) => {
+      function step(now){
+        if (myRun !== runId || !rewinding || !autoScroll) return resolve();
+        elapsed += (now - prev) * speed;
+        prev = now;
+        const t = Math.min(1, elapsed / dur);
+        const e = t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;
+        window.scrollTo(0, startY * (1 - e));
+        if (t >= 1) return resolve();
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+    rewinding = false;
+    if (myRun === runId) setStatus('Done', true);
+  }
+
+  let pendingEls = [];
+  let inFlight = new Set();
+
+  function pickFreeCursor(){
+    const free = cursors.filter(c => !c.busy);
+    if (!free.length) return null;
+    return free[Math.floor(Math.random() * free.length)];
+  }
+
+  function pumpQueue(myRun){
+    if (myRun !== runId || !building) return;
+    const vh = window.innerHeight;
+    for (let i = 0; i < pendingEls.length; i++){
+      const el = pendingEls[i];
+      if (el.dataset.mpDone === '1' || inFlight.has(el)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * 0.92 && r.bottom > 20){
+        const cur = pickFreeCursor();
+        if (!cur) break;
+        cur.busy = true;
+        inFlight.add(el);
+        const mode = el.dataset.build;
+        const job = mode === 'type' ? typeHeading(el, cur, myRun) : drawBox(el, cur, myRun);
+        job.then(async () => {
+          cur.busy = false;
+          inFlight.delete(el);
+          if (myRun !== runId) return;
+          builtCount = pendingEls.filter(x => x.dataset.mpDone === '1').length;
+          if (builtCount >= totalCount) {
+            building = false;
+            cursors.forEach(c => c.el.classList.remove('active'));
+            if (autoScroll && !userPausedAuto) {
+              await sleep(450, myRun);
+              await rewindToTop(myRun);
+            } else {
+              setStatus('Done', true);
+            }
+          } else {
+            await sleep(160 + Math.random()*80, myRun);
+            pumpQueue(myRun);
+          }
+        });
+      }
+    }
+  }
+
+  function startTreadmill(){
+    if (treadmillRaf) cancelAnimationFrame(treadmillRaf);
+    const myRun = runId;
+    scrollYFloat = window.scrollY;
+    lastTs = 0;
+    function frame(ts){
+      if (myRun !== runId) return;
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      pumpQueue(myRun);
+      if (building && autoScroll && !rewinding) {
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const targetVel = (scrollYFloat < maxScroll - 2) ? (205 * speed) : 0;
+        currentVel += (targetVel - currentVel) * Math.min(1, dt * 6);
+        scrollYFloat = Math.min(maxScroll, scrollYFloat + currentVel * dt);
+        window.scrollTo(0, scrollYFloat);
+      } else {
+        currentVel = 0;
+      }
+      if (building) {
+        treadmillRaf = requestAnimationFrame(frame);
+      }
+    }
+    treadmillRaf = requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('scroll', () => {
+    if (building && !autoScroll) pumpQueue(runId);
+  }, { passive: true });
+
+  function skipAll(){
+    runId++;
+    building = false;
+    rewinding = false;
+    if (treadmillRaf) cancelAnimationFrame(treadmillRaf);
+    stage.querySelectorAll('.mp-box, .mp-ripple').forEach(n => n.remove());
+    cursors.forEach(c => { c.busy = false; c.el.classList.remove('active'); });
+    document.querySelectorAll('[data-build]').forEach(el => window.mpRevealNow(el));
+    setStatus('Done', true);
+  }
+
+  function startBuild(resetScroll){
+    runId++;
+    if (treadmillRaf) cancelAnimationFrame(treadmillRaf);
+    stage.querySelectorAll('.mp-box, .mp-ripple').forEach(n => n.remove());
+    cursors.forEach((c, idx) => {
+      c.busy = false;
+      c.x = 60 + idx * 140;
+      c.y = 90 + (idx % 2) * 40;
+      c.el.style.transform = `translate3d(${c.x}px, ${c.y}px, 0)`;
+      c.el.classList.remove('active');
+    });
+
+    if (typeof window.mpBeforeReplay === 'function') window.mpBeforeReplay();
+    if (resetScroll) window.scrollTo(0, 0);
+
+    pendingEls = Array.from(document.querySelectorAll('[data-build]'));
+    inFlight.clear();
+    builtCount = 0;
+    totalCount = pendingEls.length;
+
+    pendingEls.forEach(el => {
+      if (el.dataset.build === 'type' && el.dataset.mpText === undefined) {
+        el.dataset.mpText = el.textContent;
+      }
+      if (el.dataset.build === 'type') el.textContent = el.dataset.mpText;
+      el.dataset.mpDone = '0';
+      el.classList.remove('b-typing');
+      el.classList.add('b-hidden');
+    });
+
+    building = true;
+    rewinding = false;
+    userPausedAuto = false;
+    setStatus('Building...', false);
+    updateAutoBtn();
+    startTreadmill();
+  }
+
+  skipBtn.addEventListener('click', skipAll);
+  replayBtn.addEventListener('click', () => {
+    autoScroll = true;
+    startBuild(true);
+  });
+
+  window.addEventListener('DOMContentLoaded', () => startBuild(false));
+})();
+</script>
+
+
+<script>
+(function(){
+  const toggle = document.getElementById('nav-toggle');
+  const links = document.getElementById('nav-links');
+  if (!toggle || !links) return;
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? '✕' : '☰';
+  });
+  links.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = '☰';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
