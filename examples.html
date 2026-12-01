@@ -98,53 +98,6 @@ p{margin:0 0 1rem; max-width:64ch}
 .btn.alt{background:var(--surface); color:var(--text); border:1px solid var(--border)}
 .btn.alt:hover{background:#1E2530; border-color:#3A4658}
 
-/* cards & grids */
-.grid-3{display:grid; gap:1.2rem}
-@media(min-width:780px){.grid-3{grid-template-columns:repeat(3,1fr)}}
-.grid-4{display:grid; gap:1.1rem}
-@media(min-width:780px){.grid-4{grid-template-columns:repeat(4,1fr)}}
-.grid-2{display:grid; gap:1.1rem}
-@media(min-width:760px){.grid-2{grid-template-columns:repeat(2,1fr)}}
-
-.card{
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:.75rem; padding:1.35rem;
-  transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;
-}
-.card:hover{
-  transform:translateY(-3px); border-color:#3A4658;
-  box-shadow:0 12px 28px rgba(0,0,0,.35);
-}
-.svc-card{border-top:3px solid var(--primary)}
-.svc-card .from{font-size:1.45rem; font-weight:800; color:var(--accent); margin:.25rem 0 .45rem}
-.svc-card p{font-size:.94rem; color:var(--muted); margin:0}
-
-.addon-callout{
-  margin-top:1.2rem; padding:.85rem 1.15rem;
-  background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent);
-  border-radius:.55rem; font-size:.94rem; color:var(--muted);
-  display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;
-}
-.addon-callout strong{color:var(--text)}
-.addon-callout a{color:var(--accent); font-weight:700; text-decoration:none; white-space:nowrap}
-.addon-callout a:hover{text-decoration:underline}
-
-/* steps */
-ol.steps{list-style:none; margin:0; padding:0; display:grid; gap:1.1rem; counter-reset:s}
-@media(min-width:780px){ol.steps{grid-template-columns:repeat(4,1fr)}}
-ol.steps li{
-  counter-increment:s; background:var(--surface); padding:1.2rem;
-  border:1px solid var(--border); border-left:3px solid var(--primary); border-radius:.65rem;
-  transition:transform .22s ease, border-color .22s ease;
-}
-ol.steps li:hover{transform:translateY(-3px); border-color:#3A4658}
-ol.steps li::before{
-  content:"STEP 0" counter(s); display:block; font-size:.76rem; letter-spacing:.06em;
-  font-weight:800; color:var(--accent); margin-bottom:.3rem;
-}
-ol.steps b{display:block; margin-bottom:.25rem; color:var(--text)}
-ol.steps span{font-size:.92rem; color:var(--muted)}
-
 /* featured / build cards */
 .build-card{
   background:var(--surface); border:1px solid var(--border);
@@ -176,7 +129,6 @@ ol.steps span{font-size:.92rem; color:var(--muted)}
   background:#1E2530; border:1px solid var(--border); color:var(--muted);
 }
 .badge.addon{background:rgba(56,189,248,.12); border-color:rgba(56,189,248,.35); color:var(--accent)}
-.badge.holo{background:rgba(230,57,70,.14); border-color:rgba(230,57,70,.35); color:#FF8A93}
 .build-body h3{margin:0 0 .35rem; font-size:1.06rem}
 .build-body p{font-size:.9rem; color:var(--muted); margin:0 0 .75rem; flex:1}
 .build-foot{
@@ -185,7 +137,7 @@ ol.steps span{font-size:.92rem; color:var(--muted)}
   padding-top:.65rem; border-top:1px solid var(--border);
 }
 
-/* Want something similar CTA band (adapted from image_8d0a62.png) */
+/* Want something similar CTA band */
 .similar-band{
   margin-top:3.75rem;
   background:var(--surface-alt);
@@ -201,36 +153,28 @@ ol.steps span{font-size:.92rem; color:var(--muted)}
 .similar-inner p{margin:0; color:var(--muted); font-size:.98rem}
 .similar-actions{display:flex; gap:.75rem; flex-wrap:wrap; align-items:center}
 
-/* 3-column Footer (adapted from image_8cb06e.png) */
+/* 3-column Footer */
 .site-footer{
   background:#0B0D10;
   color:var(--muted);
   padding:3.25rem 0 4.75rem;
   font-size:.92rem;
+  margin-top:4rem;
+  border-top:1px solid var(--border);
 }
+.similar-band + .site-footer{margin-top:0; border-top:0}
 .footer-grid{
   display:grid; gap:2rem;
   padding-bottom:2.25rem;
   border-bottom:1px solid var(--border);
 }
 @media(min-width:760px){.footer-grid{grid-template-columns:1.35fr 1fr 1.15fr}}
-.footer-col h3{
-  color:var(--text); font-size:1rem; font-weight:750; margin:0 0 .85rem;
-}
+.footer-col h3{color:var(--text); font-size:1rem; font-weight:750; margin:0 0 .85rem}
 .footer-col p{font-size:.92rem; color:var(--muted); margin:0 0 1rem; line-height:1.65}
 .footer-links{list-style:none; margin:0; padding:0; display:grid; gap:.55rem}
 .footer-links a{text-decoration:none; color:var(--muted); transition:color .15s ease}
 .footer-links a:hover{color:var(--text)}
 .footer-bottom{padding-top:1.35rem; font-size:.86rem; color:var(--muted)}
-
-/* details / FAQ */
-details{
-  background:var(--surface); border:1px solid var(--border); border-radius:.6rem;
-  margin-bottom:.65rem; padding:.9rem 1.15rem;
-}
-summary{cursor:pointer; font-weight:650; color:var(--text)}
-details p{margin:.65rem 0 0; color:var(--muted); font-size:.95rem}
-details a{color:var(--accent)}
 
 /* multiplayer build animation states */
 [data-build]{opacity:1}
@@ -343,7 +287,7 @@ details a{color:var(--accent)}
 }
 .spec-list span{color:var(--muted)}
 
-/* mobile menu button (hidden on desktop) */
+/* mobile menu button */
 .nav-toggle{
   display:none; align-items:center; justify-content:center;
   background:var(--surface); color:var(--text);
@@ -352,10 +296,6 @@ details a{color:var(--accent)}
   font-family:inherit; line-height:1;
 }
 .nav-toggle:hover{border-color:var(--accent)}
-
-/* footer spacing fix */
-.site-footer{margin-top:4rem; border-top:1px solid var(--border)}
-.similar-band + .site-footer{margin-top:0; border-top:0}
 
 @media (max-width:780px){
   .site-nav .wrap{padding-top:.55rem; padding-bottom:.55rem; gap:.5rem}
@@ -378,6 +318,43 @@ details a{color:var(--accent)}
   .mp-pill button{padding:3px 7px; font-size:11px}
 }
 
+/* Zoom icon on hover inside the modal */
+#modal-thumb.zoomable{cursor:zoom-in}
+#modal-thumb.zoomable::after{
+  content:"🔍";
+  position:absolute; right:.65rem; bottom:.65rem;
+  width:36px; height:36px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(15,18,22,.82); border:1px solid var(--border);
+  font-size:1rem; opacity:0; transform:scale(.9);
+  transition:opacity .18s ease, transform .18s ease;
+  pointer-events:none;
+}
+#modal-thumb.zoomable:hover::after{opacity:1; transform:scale(1)}
+@media (hover:none){
+  #modal-thumb.zoomable::after{opacity:.85; transform:scale(1)}
+}
+
+/* Full-screen zoom lightbox */
+.lightbox{
+  position:fixed; inset:0; z-index:1100;
+  background:rgba(5,7,10,.92); backdrop-filter:blur(6px);
+  display:none; align-items:center; justify-content:center; padding:1.25rem;
+  cursor:zoom-out;
+}
+.lightbox.open{display:flex}
+.lightbox img{
+  max-width:95vw; max-height:90vh; object-fit:contain;
+  border-radius:.5rem; border:1px solid var(--border);
+  box-shadow:0 24px 60px rgba(0,0,0,.75);
+}
+.lightbox-close{
+  position:fixed; right:1.1rem; top:1rem;
+  background:var(--surface); border:1px solid var(--border);
+  color:var(--text); width:38px; height:38px; border-radius:50%;
+  font-size:1.35rem; cursor:pointer; line-height:1;
+}
+.lightbox-close:hover{border-color:var(--primary); color:#fff}
 </style>
 </head>
 <body>
@@ -387,7 +364,7 @@ details a{color:var(--accent)}
     <a class="nav-brand" href="index.html"><span class="dot" aria-hidden="true"></span>3D Print Studio</a>
     <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
     <div class="nav-links" id="nav-links">
-      <a href="index.html">Home</a><a href="examples.html" class="active">Example Builds</a><a href="materials.html">Materials & Add-Ons</a><a href="calculator.html">Calculator</a><a href="faq.html">FAQ</a><a href="https://m.me/ixulrxvhbh95" class="nav-cta" target="_blank" rel="noopener noreferrer">Message Us</a>
+      <a href="index.html">Home</a><a href="examples.html" class="active">Example Builds</a><a href="materials.html">Materials &amp; Add-Ons</a><a href="calculator.html">Calculator</a><a href="faq.html">FAQ</a><a href="https://m.me/ixulrxvhbh95" class="nav-cta" target="_blank" rel="noopener noreferrer">Message Us</a>
     </div>
   </div>
 </nav>
@@ -417,7 +394,6 @@ details a{color:var(--accent)}
 </section>
 </main>
 
-
 <section class="similar-band" aria-label="Call to action">
   <div class="wrap">
     <div class="similar-inner" data-build="box">
@@ -432,7 +408,6 @@ details a{color:var(--accent)}
     </div>
   </div>
 </section>
-
 
 <footer class="site-footer">
   <div class="wrap">
@@ -460,7 +435,6 @@ details a{color:var(--accent)}
   </div>
 </footer>
 
-
 <div class="modal-backdrop" id="build-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal-box">
     <button type="button" class="modal-close" id="modal-close" aria-label="Close details">&times;</button>
@@ -475,8 +449,12 @@ details a{color:var(--accent)}
   </div>
 </div>
 
+<div class="lightbox" id="img-lightbox" role="dialog" aria-modal="true" aria-label="Zoomed photo">
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close zoom">&times;</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
 <script>
-// Drop real photo paths into `image` later, e.g. "photos/airless-ball.jpg"
 const EXAMPLE_BUILDS = [
   {
     title: "Airless Ball",
@@ -485,7 +463,7 @@ const EXAMPLE_BUILDS = [
     filament: "TPU95A (Black)",
     plate: "Textured PEI Gold",
     addon: "None",
-    image: "",
+    image: "photos/airless-ball.jpg",
     desc: "Flexible, shock-absorbing airless lattice ball printed in durable rubber-like TPU95A Black.",
     notes: "Showcases flexible filament overhang control and bounce durability."
   },
@@ -496,7 +474,7 @@ const EXAMPLE_BUILDS = [
     filament: "PLA+ (Red, White & Dark Gray)",
     plate: "PEO Chameleon / Textured PEI",
     addon: "Clicker Switch",
-    image: "",
+    image: "photos/clicker.jpg",
     desc: "Tactile tri-color fidget clicker fitted with a crisp mechanical keyboard switch.",
     notes: "Multi-color parts assembled with a snap-in mechanical clicker switch."
   },
@@ -507,7 +485,7 @@ const EXAMPLE_BUILDS = [
     filament: "PETG (Transparent)",
     plate: "PEY Starry Sky / Textured PEI",
     addon: "None",
-    image: "",
+    image: "photos/potion.jpg",
     desc: "Translucent decorative potion bottle printed in water-resistant PETG Transparent.",
     notes: "Clean translucent walls great for desk display or LED light diffusion."
   },
@@ -518,7 +496,7 @@ const EXAMPLE_BUILDS = [
     filament: "PLA (Red)",
     plate: "Textured PEI Gold",
     addon: "None",
-    image: "",
+    image: "photos/benchy.jpg",
     desc: "Classic 3D printing benchmark boat showcasing crisp overhangs, clean bridges, and fine layer consistency in vibrant PLA Red.",
     notes: "Reference calibration print showing stock A1 mini surface quality."
   },
@@ -559,11 +537,11 @@ const EXAMPLE_BUILDS = [
     title: "Magnetic Fidget Toy",
     category: "Add-On Build",
     material: "PLA+",
-    filament: "PLA+ (White, Magnets)",
+    filament: "PLA+ (Red, Magnets)",
     plate: "Textured PEI Gold",
     addon: "Magnets",
-    image: "",
-    desc: "Snappy magnetic fidget slider/toy printed in clean PLA+ White with embedded magnets.",
+    image: "photos/fidget-toy.jpg",
+    desc: "Snappy magnetic fidget slider/toy printed in clean PLA+ Red with embedded magnets.",
     notes: "Magnets press-fit or sealed mid-print for smooth, lasting tactile feedback."
   }
 ];
@@ -575,6 +553,8 @@ const catFilters = document.getElementById("cat-filters");
 const matFilters = document.getElementById("mat-filters");
 const grid = document.getElementById("builds-grid");
 const modal = document.getElementById("build-modal");
+const lightbox = document.getElementById("img-lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
 
 function renderFilterPills(){
   const cats = ["All", "3D Print", "Add-On Build", "Post-Processed"];
@@ -666,9 +646,15 @@ function openModal(b){
   document.getElementById("modal-title").textContent = b.title;
   document.getElementById("modal-desc").textContent = b.desc;
   const mt = document.getElementById("modal-thumb");
-  mt.innerHTML = b.image
-    ? `<img src="${b.image}" alt="${b.title}">`
-    : `<span class="bp-tag">BLUEPRINT PLACEHOLDER</span><span class="bp-sub">${b.filament}</span>`;
+  if (b.image) {
+    mt.classList.add("zoomable");
+    mt.innerHTML = `<img src="${b.image}" alt="${b.title}">`;
+    mt.onclick = () => openLightbox(b.image, b.title);
+  } else {
+    mt.classList.remove("zoomable");
+    mt.innerHTML = `<span class="bp-tag">WAIT LANG EH</span><span class="bp-sub">${b.filament}</span>`;
+    mt.onclick = null;
+  }
   document.getElementById("modal-specs").innerHTML = `
     <li><span>Category</span><b>${b.category}</b></li>
     <li><span>Filament / Finish</span><b>${b.filament}</b></li>
@@ -680,11 +666,27 @@ function openModal(b){
 }
 
 function closeModal(){ modal.classList.remove("open"); }
+function openLightbox(src, alt){
+  lightboxImg.src = src;
+  lightboxImg.alt = alt;
+  lightbox.classList.add("open");
+}
+function closeLightbox(){ lightbox.classList.remove("open"); }
+
 document.getElementById("modal-close").addEventListener("click", closeModal);
 modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
-window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (lightbox.classList.contains("open")) closeLightbox();
+    else closeModal();
+  }
+});
 
 window.mpBeforeReplay = function(){
+  closeLightbox();
   closeModal();
   activeCat = "All";
   activeMat = "All Materials";
@@ -695,7 +697,6 @@ window.mpBeforeReplay = function(){
 renderFilterPills();
 renderBuilds(false);
 </script>
-
 
 <div id="mp-stage" aria-hidden="true"></div>
 <div class="mp-pill" role="region" aria-label="Page build animation controls">
@@ -1083,7 +1084,6 @@ renderBuilds(false);
   window.addEventListener('DOMContentLoaded', () => startBuild(false));
 })();
 </script>
-
 
 <script>
 (function(){
