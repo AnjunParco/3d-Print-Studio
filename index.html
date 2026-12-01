@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Print Studio — 3D Printing &amp; CAD for Engineering Students</title>
+<meta name="description" content="Affordable 3D printing, CAD modeling, post-processing, and custom hardware add-ons on a Bambu Lab A1 mini.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖨️</text></svg>">
+<style>
+:root{
+  --bg:#0F1216;
+  --surface:#171C23;
+  --surface-alt:#12161C;
+  --footer-bg:#0B0D10;
+  --border:#262E3A;
+  --text:#EEF2F7;
+  --muted:#9AA6B8;
+  --primary:#E63946;
+  --primary-hover:#FF4D5A;
+  --accent:#38BDF8;
+  --grid:rgba(238,242,247,.04);
+  --pill-bg:rgba(23,28,35,.94);
+  --warn-bg:rgba(245,158,11,.12);
+  --warn-ink:#FCD34D;
+  --warn-line:rgba(245,158,11,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6; font-size:1.03rem;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  overflow-x:hidden;
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+.wrap{max-width:66rem; margin:0 auto; padding:0 1.25rem}
+section{padding:3.25rem 0 0}
+section.alt-sec{
+  background:var(--surface-alt);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:3rem 0;
+  margin-top:3.25rem;
+}
+h1,h2,h3{line-height:1.18; margin:0 0 .7rem; color:var(--text)}
+h1{font-size:clamp(2.15rem,6vw,3.5rem); font-weight:800; letter-spacing:-.02em; max-width:18ch}
+h2{font-size:clamp(1.45rem,3.5vw,2rem); font-weight:800; letter-spacing:-.015em}
+h3{font-size:1.12rem; font-weight:750}
+p{margin:0 0 1rem; max-width:64ch}
+.muted{color:var(--muted)}
+.sec-sub{color:var(--muted); margin:-.25rem 0 1.5rem; font-size:.98rem}
+
+/* top navigation */
+.site-nav{
+  position:sticky; top:0; z-index:40;
+  background:rgba(15,18,22,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.site-nav .wrap{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1rem; padding-top:.75rem; padding-bottom:.75rem; flex-wrap:wrap;
+}
+.nav-brand{
+  font-weight:800; font-size:1rem; text-decoration:none;
+  display:inline-flex; align-items:center; gap:.5rem; letter-spacing:-.01em; color:var(--text);
+}
+.nav-brand .dot{width:10px; height:10px; border-radius:3px; background:var(--primary); display:inline-block}
+.nav-links{display:flex; align-items:center; gap:.25rem; flex-wrap:wrap}
+.nav-links a{
+  text-decoration:none; font-size:.9rem; font-weight:600;
+  padding:.42rem .75rem; border-radius:.45rem; color:var(--muted);
+  transition:background .16s ease, color .16s ease;
+}
+.nav-links a:hover{color:var(--text); background:var(--surface)}
+.nav-links a.active{color:var(--text); background:var(--surface); box-shadow:inset 0 -2px 0 var(--primary)}
+.nav-links a.nav-cta{
+  background:var(--primary); color:#fff; margin-left:.35rem; font-weight:700;
+}
+.nav-links a.nav-cta:hover{background:var(--primary-hover); color:#fff}
+
+/* hero & buttons */
+.hero{padding:3.5rem 0 1rem}
+.lead{font-size:1.14rem; color:var(--muted)}
+.btn-row{display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.25rem}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  background:var(--primary); color:#fff; font-weight:700;
+  text-decoration:none; padding:.8rem 1.35rem; border-radius:.55rem;
+  border:1px solid transparent; cursor:pointer; font-size:.96rem; font-family:inherit;
+  transition:transform .18s ease, background .18s ease, border-color .18s ease;
+}
+.btn:hover{transform:translateY(-2px); background:var(--primary-hover)}
+.btn:active{transform:translateY(0)}
+.btn.alt{background:var(--surface); color:var(--text); border:1px solid var(--border)}
+.btn.alt:hover{background:#1E2530; border-color:#3A4658}
+
+/* cards & grids */
+.grid-3{display:grid; gap:1.2rem}
+@media(min-width:780px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+.grid-4{display:grid; gap:1.1rem}
+@media(min-width:780px){.grid-4{grid-template-columns:repeat(4,1fr)}}
+.grid-2{display:grid; gap:1.1rem}
+@media(min-width:760px){.grid-2{grid-template-columns:repeat(2,1fr)}}
+
+.card{
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:.75rem; padding:1.35rem;
+  transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.card:hover{
+  transform:translateY(-3px); border-color:#3A4658;
+  box-shadow:0 12px 28px rgba(0,0,0,.35);
+}
+.svc-card{border-top:3px solid var(--primary)}
+.svc-card .from{font-size:1.45rem; font-weight:800; color:var(--accent); margin:.25rem 0 .45rem}
+.svc-card p{font-size:.94rem; color:var(--muted); margin:0}
+
+.addon-callout{
+  margin-top:1.2rem; padding:.85rem 1.15rem;
+  background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent);
+  border-radius:.55rem; font-size:.94rem; color:var(--muted);
+  display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+}
+.addon-callout strong{color:var(--text)}
+.addon-callout a{color:var(--accent); font-weight:700; text-decoration:none; white-space:nowrap}
+.addon-callout a:hover{text-decoration:underline}
+
+/* steps */
+ol.steps{list-style:none; margin:0; padding:0; display:grid; gap:1.1rem; counter-reset:s}
+@media(min-width:780px){ol.steps{grid-template-columns:repeat(4,1fr)}}
+ol.steps li{
+  counter-increment:s; background:var(--surface); padding:1.2rem;
+  border:1px solid var(--border); border-left:3px solid var(--primary); border-radius:.65rem;
+  transition:transform .22s ease, border-color .22s ease;
+}
+ol.steps li:hover{transform:translateY(-3px); border-color:#3A4658}
+ol.steps li::before{
+  content:"STEP 0" counter(s); display:block; font-size:.76rem; letter-spacing:.06em;
+  font-weight:800; color:var(--accent); margin-bottom:.3rem;
+}
+ol.steps b{display:block; margin-bottom:.25rem; color:var(--text)}
+ol.steps span{font-size:.92rem; color:var(--muted)}
+
+/* featured / build cards */
+.build-card{
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:.75rem; overflow:hidden; cursor:pointer;
+  display:flex; flex-direction:column;
+  transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.build-card:hover{transform:translateY(-3px); border-color:#3A4658; box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.build-thumb{
+  aspect-ratio:4/3; position:relative; overflow:hidden;
+  background:linear-gradient(135deg, rgba(56,189,248,.07), rgba(230,57,70,.05));
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:18px 18px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:1rem; text-align:center; border-bottom:1px solid var(--border);
+}
+.build-thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.bp-tag{
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:.74rem; color:var(--accent); font-weight:700;
+  border:1px dashed rgba(56,189,248,.45); padding:.25rem .6rem; border-radius:.35rem;
+  background:rgba(15,18,22,.7);
+}
+.bp-sub{font-size:.8rem; color:var(--muted); margin-top:.45rem}
+.build-body{padding:1.05rem 1.15rem 1.15rem; flex:1; display:flex; flex-direction:column}
+.build-meta{display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:.5rem}
+.badge{
+  font-size:.73rem; font-weight:700; padding:.18rem .55rem; border-radius:999px;
+  background:#1E2530; border:1px solid var(--border); color:var(--muted);
+}
+.badge.addon{background:rgba(56,189,248,.12); border-color:rgba(56,189,248,.35); color:var(--accent)}
+.badge.holo{background:rgba(230,57,70,.14); border-color:rgba(230,57,70,.35); color:#FF8A93}
+.build-body h3{margin:0 0 .35rem; font-size:1.06rem}
+.build-body p{font-size:.9rem; color:var(--muted); margin:0 0 .75rem; flex:1}
+.build-foot{
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:.84rem; font-weight:700; color:var(--accent);
+  padding-top:.65rem; border-top:1px solid var(--border);
+}
+
+/* Want something similar CTA band (adapted from image_8d0a62.png) */
+.similar-band{
+  margin-top:3.75rem;
+  background:var(--surface-alt);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:2.75rem 0;
+}
+.similar-inner{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1.5rem; flex-wrap:wrap;
+}
+.similar-inner h2{margin:0 0 .4rem; font-size:clamp(1.5rem,3.2vw,1.95rem)}
+.similar-inner p{margin:0; color:var(--muted); font-size:.98rem}
+.similar-actions{display:flex; gap:.75rem; flex-wrap:wrap; align-items:center}
+
+/* 3-column Footer (adapted from image_8cb06e.png) */
+.site-footer{
+  background:#0B0D10;
+  color:var(--muted);
+  padding:3.25rem 0 4.75rem;
+  font-size:.92rem;
+}
+.footer-grid{
+  display:grid; gap:2rem;
+  padding-bottom:2.25rem;
+  border-bottom:1px solid var(--border);
+}
+@media(min-width:760px){.footer-grid{grid-template-columns:1.35fr 1fr 1.15fr}}
+.footer-col h3{
+  color:var(--text); font-size:1rem; font-weight:750; margin:0 0 .85rem;
+}
+.footer-col p{font-size:.92rem; color:var(--muted); margin:0 0 1rem; line-height:1.65}
+.footer-links{list-style:none; margin:0; padding:0; display:grid; gap:.55rem}
+.footer-links a{text-decoration:none; color:var(--muted); transition:color .15s ease}
+.footer-links a:hover{color:var(--text)}
+.footer-bottom{padding-top:1.35rem; font-size:.86rem; color:var(--muted)}
+
+/* details / FAQ */
+details{
+  background:var(--surface); border:1px solid var(--border); border-radius:.6rem;
+  margin-bottom:.65rem; padding:.9rem 1.15rem;
+}
+summary{cursor:pointer; font-weight:650; color:var(--text)}
+details p{margin:.65rem 0 0; color:var(--muted); font-size:.95rem}
+details a{color:var(--accent)}
+
+/* multiplayer build animation states */
+[data-build]{opacity:1}
+.b-hidden{opacity:0 !important; pointer-events:none}
+.b-typing::after{
+  content:""; display:inline-block; width:2px; height:.9em;
+  background:var(--accent); margin-left:3px; vertical-align:-.08em;
+  animation:caretBlink .7s steps(1) infinite;
+}
+@keyframes caretBlink{50%{opacity:0}}
+
+#mp-stage{position:fixed; inset:0; pointer-events:none; z-index:900; overflow:hidden}
+.mp-cursor{
+  position:fixed; left:0; top:0; width:0; height:0;
+  will-change:transform; opacity:0; transition:opacity .25s ease;
+}
+.mp-cursor.active{opacity:1}
+.mp-cursor svg{width:20px; height:20px; display:block; filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+.mp-tag{
+  position:absolute; left:15px; top:16px;
+  font-size:11px; font-weight:700; line-height:1;
+  padding:3px 7px; border-radius:4px; color:#fff;
+  white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,.35);
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+.mp-box{
+  position:fixed; border:1.5px dashed; pointer-events:none;
+  background:rgba(56,189,248,.06); z-index:890; border-radius:4px;
+}
+.mp-handle{
+  position:absolute; width:6px; height:6px; background:#0F1216;
+  border:1.5px solid currentColor; border-radius:1px;
+}
+.mp-handle.tl{left:-4px; top:-4px}
+.mp-handle.tr{right:-4px; top:-4px}
+.mp-handle.bl{left:-4px; bottom:-4px}
+.mp-handle.br{right:-4px; bottom:-4px}
+.mp-dim{
+  position:absolute; left:50%; bottom:-20px; transform:translateX(-50%);
+  font-size:10px; font-weight:700; padding:2px 6px; border-radius:3px;
+  color:#fff; white-space:nowrap;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+.mp-ripple{
+  position:fixed; width:16px; height:16px; margin:-8px 0 0 -8px;
+  border-radius:50%; border:2px solid; pointer-events:none; z-index:895;
+  animation:mpRipple .45s ease-out forwards;
+}
+@keyframes mpRipple{from{transform:scale(.4); opacity:.95} to{transform:scale(2.4); opacity:0}}
+
+/* floating control pill */
+.mp-pill{
+  position:fixed; right:14px; bottom:14px; z-index:950;
+  display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+  background:var(--pill-bg); color:var(--text);
+  border:1px solid var(--border); border-radius:999px;
+  padding:6px 10px; font-size:12px; font-weight:600;
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
+  backdrop-filter:blur(8px);
+}
+.mp-status{display:inline-flex; align-items:center; gap:6px; padding:0 4px}
+.mp-dot{width:7px; height:7px; border-radius:50%; background:var(--accent); animation:mpPulse 1.2s ease infinite}
+.mp-dot.done{background:#4ADE80; animation:none}
+@keyframes mpPulse{0%,100%{opacity:1; transform:scale(1)} 50%{opacity:.45; transform:scale(.8)}}
+.mp-pill button{
+  background:transparent; color:var(--text);
+  border:1px solid var(--border); border-radius:999px;
+  padding:3px 9px; font-size:11.5px; font-weight:650; cursor:pointer;
+  font-family:inherit; transition:background .15s ease, border-color .15s ease;
+}
+.mp-pill button:hover{background:rgba(255,255,255,.08)}
+.mp-pill button.on{background:var(--primary); border-color:var(--primary); color:#fff}
+
+/* mobile menu button (hidden on desktop) */
+.nav-toggle{
+  display:none; align-items:center; justify-content:center;
+  background:var(--surface); color:var(--text);
+  border:1px solid var(--border); border-radius:.45rem;
+  width:40px; height:40px; font-size:1.2rem; cursor:pointer;
+  font-family:inherit; line-height:1;
+}
+.nav-toggle:hover{border-color:var(--accent)}
+
+/* footer spacing fix */
+.site-footer{margin-top:4rem; border-top:1px solid var(--border)}
+.similar-band + .site-footer{margin-top:0; border-top:0}
+
+@media (max-width:780px){
+  .site-nav .wrap{padding-top:.55rem; padding-bottom:.55rem; gap:.5rem}
+  .nav-toggle{display:inline-flex}
+  .nav-links{
+    display:none; flex-basis:100%; flex-direction:column; align-items:stretch;
+    gap:.3rem; padding:.65rem 0 .25rem; border-top:1px solid var(--border); margin-top:.35rem;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.6rem .75rem; font-size:.96rem}
+  .nav-links a.nav-cta{margin-left:0; text-align:center; margin-top:.2rem}
+  .hero{padding:2.1rem 0 .6rem}
+  section{padding:2.35rem 0 0}
+  section.alt-sec{padding:2.2rem 0; margin-top:2.35rem}
+  .site-footer{margin-top:3rem; padding:2.5rem 0 5.25rem}
+  .mp-pill{
+    left:10px; right:10px; bottom:10px; justify-content:center;
+    padding:5px 8px; gap:5px; font-size:11px; border-radius:.75rem;
+  }
+  .mp-pill button{padding:3px 7px; font-size:11px}
+}
+
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="wrap">
+    <a class="nav-brand" href="index.html"><span class="dot" aria-hidden="true"></span>3D Print Studio</a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html" class="active">Home</a><a href="examples.html">Example Builds</a><a href="materials.html">Materials & Add-Ons</a><a href="calculator.html">Calculator</a><a href="faq.html">FAQ</a><a href="https://m.me/ixulrxvhbh95" class="nav-cta" target="_blank" rel="noopener noreferrer">Message Us</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 data-build="type">3D printing and CAD for engineering students</h1>
+    <p class="lead" data-build="box">Send your STL/3MF file, MakerWorld link, or CAD sketch. Get a free checkup and a clear quote before printing.</p>
+    <div class="btn-row" data-build="box">
+      <a class="btn" href="https://m.me/ixulrxvhbh95" target="_blank" rel="noopener noreferrer">Order via Messenger</a>
+      <a class="btn alt" href="calculator.html">Open Calculator</a>
+      <a class="btn alt" href="examples.html">See Example Builds</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="services">
+  <div class="wrap">
+    <h2 data-build="type">Services we offer</h2>
+    <p class="sec-sub" data-build="box">Practical, student-friendly production on a Bambu Lab A1 mini (up to 180 × 180 × 180 mm).</p>
+    <div class="grid-3">
+      <div class="card svc-card" data-build="box">
+        <h3>3D Printing (PRT)</h3>
+        <div class="from">from ₱50</div>
+        <p>Send your STL/3MF or MakerWorld link. Printed in PLA+, PETG, or flexible TPU95A with standard or holographic build plates.</p>
+      </div>
+      <div class="card svc-card" data-build="box">
+        <h3>CAD &amp; Modeling (CAD)</h3>
+        <div class="from">from ₱200</div>
+        <p>Custom enclosures, brackets, reverse-engineered replacement parts, or edits to existing models—editable STEP files available on request.</p>
+      </div>
+      <div class="card svc-card" data-build="box">
+        <h3>Post-Processing (PST)</h3>
+        <div class="from">from ₱30</div>
+        <p>Sanding, smoothing, primer, acrylic painting, clear coat, glue assembly, and interactive hardware installation.</p>
+      </div>
+    </div>
+    <div class="addon-callout" data-build="box">
+      <div><strong>Custom Hardware Add-Ons available:</strong> NFC tags, embedded magnets, and mechanical clicker switches.</div>
+      <a href="materials.html#addons">Explore Materials &amp; Add-Ons &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section id="featured">
+  <div class="wrap">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap; margin-bottom:1.25rem">
+      <div>
+        <h2 data-build="type" style="margin-bottom:.3rem">Featured builds</h2>
+        <p class="muted" style="margin:0" data-build="box">Highlights showcasing our flexible TPU, multi-color PLA+, holographic plates, and hardware add-ons.</p>
+      </div>
+      <a class="btn alt" href="examples.html" data-build="box">View All 8 Builds &rarr;</a>
+    </div>
+    <div class="grid-4">
+      <a class="build-card" href="examples.html" style="text-decoration:none" data-build="box">
+        <div class="build-thumb">
+          <span class="bp-tag">PHOTO COMING SOON</span>
+          <span class="bp-sub">TPU95A Black</span>
+        </div>
+        <div class="build-body">
+          <div class="build-meta">
+            <span class="badge">3D Print</span>
+            <span class="badge">TPU95A</span>
+          </div>
+          <h3>Airless Ball</h3>
+          <p>Shock-absorbing, flexible lattice ball printed in rubber-like TPU95A Black.</p>
+          <div class="build-foot"><span>TPU95A Black</span><span>Details &rarr;</span></div>
+        </div>
+      </a>
+
+      <a class="build-card" href="examples.html" style="text-decoration:none" data-build="box">
+        <div class="build-thumb">
+          <span class="bp-tag">PHOTO COMING SOON</span>
+          <span class="bp-sub">PLA+ Red, White &amp; Dark Gray</span>
+        </div>
+        <div class="build-body">
+          <div class="build-meta">
+            <span class="badge">PLA+</span>
+            <span class="badge addon">Clicker Switch</span>
+          </div>
+          <h3>Tactile Clicker</h3>
+          <p>Tri-color fidget clicker fitted with a crisp mechanical keyboard switch.</p>
+          <div class="build-foot"><span>Add-On Build</span><span>Details &rarr;</span></div>
+        </div>
+      </a>
+
+      <a class="build-card" href="examples.html" style="text-decoration:none" data-build="box">
+        <div class="build-thumb">
+          <span class="bp-tag">PHOTO COMING SOON</span>
+          <span class="bp-sub">PETG • Spray-Painted Black</span>
+        </div>
+        <div class="build-body">
+          <div class="build-meta">
+            <span class="badge">Finishing</span>
+            <span class="badge addon">NFC Tag</span>
+          </div>
+          <h3>NFC Custom Tag</h3>
+          <p>Durable PETG smart tag finished in matte black with an embedded tap-to-share NFC chip.</p>
+          <div class="build-foot"><span>Add-On Build</span><span>Details &rarr;</span></div>
+        </div>
+      </a>
+
+      <a class="build-card" href="examples.html" style="text-decoration:none" data-build="box">
+        <div class="build-thumb">
+          <span class="bp-tag">PHOTO COMING SOON</span>
+          <span class="bp-sub">PLA+ White • Embedded Magnets</span>
+        </div>
+        <div class="build-body">
+          <div class="build-meta">
+            <span class="badge">PLA+</span>
+            <span class="badge addon">Magnets</span>
+          </div>
+          <h3>Magnetic Fidget Toy</h3>
+          <p>Clean PLA+ White fidget build with snappy embedded magnets sealed inside.</p>
+          <div class="build-foot"><span>Add-On Build</span><span>Details &rarr;</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="wrap">
+    <h2 data-build="type">Steps to order</h2>
+    <p class="sec-sub" data-build="box">Simple 4-step process from file checkup to pickup.</p>
+    <ol class="steps">
+      <li data-build="box"><b>Send your file or idea</b><span>Message your STL/3MF, MakerWorld link, or CAD sketch with material and add-on preferences.</span></li>
+      <li data-build="box"><b>Free checkup</b><span>We inspect your file once for free to confirm scale, wall thickness, and printability.</span></li>
+      <li data-build="box"><b>Approve &amp; pay</b><span>Receive a clear written quote and release date. Pay via GCash, Maya, or GoTyme to start.</span></li>
+      <li data-build="box"><b>Pick up your build</b><span>We message you when it's ready for personal pickup or courier dispatch.</span></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid" data-build="box">
+      <div class="footer-col">
+        <h3>3D Print Studio</h3>
+        <p>Custom FDM 3D Printing (PRT), CAD Modeling (CAD), and Post-Processing (PST) on a Bambu Lab A1 mini (up to 180 × 180 × 180 mm).</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="examples.html">Example Builds</a></li>
+          <li><a href="materials.html">Filaments, Plates &amp; Add-Ons</a></li>
+          <li><a href="calculator.html">Pricing Calculator</a></li>
+          <li><a href="faq.html">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Ready to Print?</h3>
+        <p>Send your STL/3MF file, MakerWorld link, or CAD idea directly on Messenger.</p>
+        <a class="btn" href="https://m.me/ixulrxvhbh95" target="_blank" rel="noopener noreferrer">Message Us</a>
+      </div>
+    </div>
+    <div class="footer-bottom" data-build="box">&copy; 2026 3D Print Studio &bull; Bambu Lab A1 mini Service</div>
+  </div>
+</footer>
+
+
+<div id="mp-stage" aria-hidden="true"></div>
+<div class="mp-pill" role="region" aria-label="Page build animation controls">
+  <span class="mp-status"><span class="mp-dot" id="mp-dot"></span><span id="mp-label">Building...</span></span>
+  <button type="button" id="mp-auto" class="on" aria-pressed="true">Auto-scroll: ON</button>
+  <button type="button" id="mp-speed" aria-pressed="false">2x</button>
+  <button type="button" id="mp-skip">Skip</button>
+  <button type="button" id="mp-replay">Replay</button>
+</div>
+
+<script>
+(function(){
+  const EDITORS = [
+    { name: 'Layout', color: '#38BDF8' },
+    { name: 'CAD',    color: '#E63946' },
+    { name: 'Copy',   color: '#A78BFA' },
+    { name: 'Slicer', color: '#3B82F6' },
+    { name: 'QA',     color: '#34D399' }
+  ];
+
+  const stage = document.getElementById('mp-stage');
+  const dotEl = document.getElementById('mp-dot');
+  const labelEl = document.getElementById('mp-label');
+  const autoBtn = document.getElementById('mp-auto');
+  const speedBtn = document.getElementById('mp-speed');
+  const skipBtn = document.getElementById('mp-skip');
+  const replayBtn = document.getElementById('mp-replay');
+
+  let speed = 1;
+  let autoScroll = true;
+  let runId = 0;
+  let building = false;
+  let rewinding = false;
+  let builtCount = 0;
+  let totalCount = 0;
+  let treadmillRaf = null;
+  let lastTs = 0;
+  let currentVel = 0;
+  let scrollYFloat = 0;
+  let userPausedAuto = false;
+
+  const cursors = EDITORS.map((ed, idx) => {
+    const el = document.createElement('div');
+    el.className = 'mp-cursor';
+    el.innerHTML = `<svg viewBox="0 0 24 24" fill="${ed.color}" stroke="#0F1216" stroke-width="1.5"><path d="M4 3l7.2 17 2.6-6.2L20 11.2 4 3z"/></svg><span class="mp-tag" style="background:${ed.color}">${ed.name}</span>`;
+    stage.appendChild(el);
+    return { ...ed, el, x: 60 + idx * 140, y: 80 + (idx % 2) * 50, busy: false };
+  });
+
+  function setStatus(text, isDone){
+    labelEl.textContent = text;
+    dotEl.classList.toggle('done', !!isDone);
+  }
+
+  function updateAutoBtn(){
+    autoBtn.textContent = autoScroll ? 'Auto-scroll: ON' : 'Auto-scroll: OFF';
+    autoBtn.classList.toggle('on', autoScroll);
+    autoBtn.setAttribute('aria-pressed', String(autoScroll));
+  }
+
+  function stopAutoScroll(byUser){
+    if (!autoScroll && !rewinding) return;
+    autoScroll = false;
+    if (byUser) userPausedAuto = true;
+    rewinding = false;
+    updateAutoBtn();
+  }
+
+  window.mpPauseAutoScroll = function(){ stopAutoScroll(true); };
+  window.mpRevealNow = function(el){
+    if (!el) return;
+    el.classList.remove('b-hidden', 'b-typing');
+    el.dataset.mpDone = '1';
+    if (el.dataset.mpText !== undefined) el.textContent = el.dataset.mpText;
+  };
+
+  window.addEventListener('wheel', () => stopAutoScroll(true), { passive: true });
+  window.addEventListener('touchmove', () => stopAutoScroll(true), { passive: true });
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowDown','ArrowUp','PageDown','PageUp','Space','Home','End'].includes(e.code)) {
+      stopAutoScroll(true);
+    }
+  });
+
+  autoBtn.addEventListener('click', () => {
+    autoScroll = !autoScroll;
+    userPausedAuto = !autoScroll;
+    updateAutoBtn();
+    if (autoScroll && building) {
+      scrollYFloat = window.scrollY;
+      lastTs = 0;
+      startTreadmill();
+    }
+  });
+
+  speedBtn.addEventListener('click', () => {
+    speed = speed === 1 ? 2 : 1;
+    speedBtn.classList.toggle('on', speed === 2);
+    speedBtn.setAttribute('aria-pressed', String(speed === 2));
+  });
+
+  function sleep(ms, myRun){
+    return new Promise((resolve) => {
+      let elapsed = 0;
+      let prev = performance.now();
+      function tick(now){
+        if (myRun !== runId) return resolve(false);
+        elapsed += (now - prev) * speed;
+        prev = now;
+        if (elapsed >= ms) return resolve(true);
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  function moveCursor(cur, tx, ty, durMs, myRun){
+    return new Promise((resolve) => {
+      const sx = cur.x, sy = cur.y;
+      let elapsed = 0;
+      let prev = performance.now();
+      cur.el.classList.add('active');
+      function step(now){
+        if (myRun !== runId) return resolve(false);
+        elapsed += (now - prev) * speed;
+        prev = now;
+        const t = Math.min(1, elapsed / durMs);
+        const e = t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;
+        cur.x = sx + (tx - sx) * e;
+        cur.y = sy + (ty - sy) * e;
+        cur.el.style.transform = `translate3d(${cur.x}px, ${cur.y}px, 0)`;
+        if (t >= 1) return resolve(true);
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  function spawnRipple(x, y, color){
+    const r = document.createElement('div');
+    r.className = 'mp-ripple';
+    r.style.left = x + 'px';
+    r.style.top = y + 'px';
+    r.style.borderColor = color;
+    stage.appendChild(r);
+    setTimeout(() => r.remove(), 480);
+  }
+
+  async function typeHeading(el, cur, myRun){
+    const full = el.dataset.mpText || el.textContent;
+    const rect = el.getBoundingClientRect();
+    const tx = Math.max(20, Math.min(window.innerWidth - 60, rect.left + 12));
+    const ty = Math.max(60, Math.min(window.innerHeight - 60, rect.top + rect.height / 2));
+    if (!(await moveCursor(cur, tx, ty, 440 + Math.random()*140, myRun))) return;
+    spawnRipple(cur.x, cur.y, cur.color);
+    el.textContent = '';
+    el.classList.remove('b-hidden');
+    el.classList.add('b-typing');
+    for (let i = 1; i <= full.length; i++){
+      if (myRun !== runId) return;
+      el.textContent = full.slice(0, i);
+      const r2 = el.getBoundingClientRect();
+      const cx = Math.min(window.innerWidth - 40, r2.left + Math.min(r2.width, (i / Math.max(1, full.length)) * r2.width));
+      const cy = Math.max(55, Math.min(window.innerHeight - 40, r2.top + r2.height * 0.55));
+      cur.x = cx; cur.y = cy;
+      cur.el.style.transform = `translate3d(${cur.x}px, ${cur.y}px, 0)`;
+      if (!(await sleep(32 + Math.random()*12, myRun))) return;
+    }
+    el.classList.remove('b-typing');
+    el.dataset.mpDone = '1';
+  }
+
+  async function drawBox(el, cur, myRun){
+    const r0 = el.getBoundingClientRect();
+    const sx = Math.max(12, Math.min(window.innerWidth - 30, r0.left));
+    const sy = Math.max(52, Math.min(window.innerHeight - 30, r0.top));
+    if (!(await moveCursor(cur, sx, sy, 460 + Math.random()*150, myRun))) return;
+    spawnRipple(cur.x, cur.y, cur.color);
+
+    const box = document.createElement('div');
+    box.className = 'mp-box';
+    box.style.borderColor = cur.color;
+    box.style.color = cur.color;
+    box.innerHTML = '<span class="mp-handle tl"></span><span class="mp-handle tr"></span><span class="mp-handle bl"></span><span class="mp-handle br"></span><span class="mp-dim" style="background:'+cur.color+'">0 × 0 px</span>';
+    const dimEl = box.querySelector('.mp-dim');
+    stage.appendChild(box);
+
+    const dur = 380 + Math.random()*130;
+    let elapsed = 0;
+    let prev = performance.now();
+
+    await new Promise((resolve) => {
+      function step(now){
+        if (myRun !== runId) { box.remove(); return resolve(false); }
+        elapsed += (now - prev) * speed;
+        prev = now;
+        const t = Math.min(1, elapsed / dur);
+        const e = 1 - Math.pow(1 - t, 3);
+        const rr = el.getBoundingClientRect();
+        const w = Math.max(4, rr.width * e);
+        const h = Math.max(4, rr.height * e);
+        box.style.left = rr.left + 'px';
+        box.style.top = rr.top + 'px';
+        box.style.width = w + 'px';
+        box.style.height = h + 'px';
+        dimEl.textContent = `${Math.round(w)} × ${Math.round(h)} px`;
+        cur.x = rr.left + w;
+        cur.y = rr.top + h;
+        cur.el.style.transform = `translate3d(${cur.x}px, ${cur.y}px, 0)`;
+        if (t >= 1) return resolve(true);
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+
+    if (myRun !== runId) { box.remove(); return; }
+    el.classList.remove('b-hidden');
+    el.dataset.mpDone = '1';
+    await sleep(110, myRun);
+    box.remove();
+  }
+
+  async function rewindToTop(myRun){
+    if (!autoScroll || myRun !== runId) return;
+    rewinding = true;
+    setStatus('Rewinding...', false);
+    const startY = window.scrollY;
+    if (startY <= 4) {
+      rewinding = false;
+      setStatus('Done', true);
+      return;
+    }
+    const dur = 760;
+    let elapsed = 0;
+    let prev = performance.now();
+    await new Promise((resolve) => {
+      function step(now){
+        if (myRun !== runId || !rewinding || !autoScroll) return resolve();
+        elapsed += (now - prev) * speed;
+        prev = now;
+        const t = Math.min(1, elapsed / dur);
+        const e = t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;
+        window.scrollTo(0, startY * (1 - e));
+        if (t >= 1) return resolve();
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+    rewinding = false;
+    if (myRun === runId) setStatus('Done', true);
+  }
+
+  let pendingEls = [];
+  let inFlight = new Set();
+
+  function pickFreeCursor(){
+    const free = cursors.filter(c => !c.busy);
+    if (!free.length) return null;
+    return free[Math.floor(Math.random() * free.length)];
+  }
+
+  function pumpQueue(myRun){
+    if (myRun !== runId || !building) return;
+    const vh = window.innerHeight;
+    for (let i = 0; i < pendingEls.length; i++){
+      const el = pendingEls[i];
+      if (el.dataset.mpDone === '1' || inFlight.has(el)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * 0.92 && r.bottom > 20){
+        const cur = pickFreeCursor();
+        if (!cur) break;
+        cur.busy = true;
+        inFlight.add(el);
+        const mode = el.dataset.build;
+        const job = mode === 'type' ? typeHeading(el, cur, myRun) : drawBox(el, cur, myRun);
+        job.then(async () => {
+          cur.busy = false;
+          inFlight.delete(el);
+          if (myRun !== runId) return;
+          builtCount = pendingEls.filter(x => x.dataset.mpDone === '1').length;
+          if (builtCount >= totalCount) {
+            building = false;
+            cursors.forEach(c => c.el.classList.remove('active'));
+            if (autoScroll && !userPausedAuto) {
+              await sleep(450, myRun);
+              await rewindToTop(myRun);
+            } else {
+              setStatus('Done', true);
+            }
+          } else {
+            await sleep(160 + Math.random()*80, myRun);
+            pumpQueue(myRun);
+          }
+        });
+      }
+    }
+  }
+
+  function startTreadmill(){
+    if (treadmillRaf) cancelAnimationFrame(treadmillRaf);
+    const myRun = runId;
+    scrollYFloat = window.scrollY;
+    lastTs = 0;
+    function frame(ts){
+      if (myRun !== runId) return;
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      pumpQueue(myRun);
+      if (building && autoScroll && !rewinding) {
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const targetVel = (scrollYFloat < maxScroll - 2) ? (205 * speed) : 0;
+        currentVel += (targetVel - currentVel) * Math.min(1, dt * 6);
+        scrollYFloat = Math.min(maxScroll, scrollYFloat + currentVel * dt);
+        window.scrollTo(0, scrollYFloat);
+      } else {
+        currentVel = 0;
+      }
+      if (building) {
+        treadmillRaf = requestAnimationFrame(frame);
+      }
+    }
+    treadmillRaf = requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('scroll', () => {
+    if (building && !autoScroll) pumpQueue(runId);
+  }, { passive: true });
+
+  function skipAll(){
+    runId++;
+    building = false;
+    rewinding = false;
+    if (treadmillRaf) cancelAnimationFrame(treadmillRaf);
+    stage.querySelectorAll('.mp-box, .mp-ripple').forEach(n => n.remove());
+    cursors.forEach(c => { c.busy = false; c.el.classList.remove('active'); });
+    document.querySelectorAll('[data-build]').forEach(el => window.mpRevealNow(el));
+    setStatus('Done', true);
+  }
+
+  function startBuild(resetScroll){
+    runId++;
+    if (treadmillRaf) cancelAnimationFrame(treadmillRaf);
+    stage.querySelectorAll('.mp-box, .mp-ripple').forEach(n => n.remove());
+    cursors.forEach((c, idx) => {
+      c.busy = false;
+      c.x = 60 + idx * 140;
+      c.y = 90 + (idx % 2) * 40;
+      c.el.style.transform = `translate3d(${c.x}px, ${c.y}px, 0)`;
+      c.el.classList.remove('active');
+    });
+
+    if (typeof window.mpBeforeReplay === 'function') window.mpBeforeReplay();
+    if (resetScroll) window.scrollTo(0, 0);
+
+    pendingEls = Array.from(document.querySelectorAll('[data-build]'));
+    inFlight.clear();
+    builtCount = 0;
+    totalCount = pendingEls.length;
+
+    pendingEls.forEach(el => {
+      if (el.dataset.build === 'type' && el.dataset.mpText === undefined) {
+        el.dataset.mpText = el.textContent;
+      }
+      if (el.dataset.build === 'type') el.textContent = el.dataset.mpText;
+      el.dataset.mpDone = '0';
+      el.classList.remove('b-typing');
+      el.classList.add('b-hidden');
+    });
+
+    building = true;
+    rewinding = false;
+    userPausedAuto = false;
+    setStatus('Building...', false);
+    updateAutoBtn();
+    startTreadmill();
+  }
+
+  skipBtn.addEventListener('click', skipAll);
+  replayBtn.addEventListener('click', () => {
+    autoScroll = true;
+    startBuild(true);
+  });
+
+  window.addEventListener('DOMContentLoaded', () => startBuild(false));
+})();
+</script>
+
+
+<script>
+(function(){
+  const toggle = document.getElementById('nav-toggle');
+  const links = document.getElementById('nav-links');
+  if (!toggle || !links) return;
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? '✕' : '☰';
+  });
+  links.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = '☰';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
